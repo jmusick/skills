@@ -1,6 +1,6 @@
 ---
 name: improve-skills
-description: Audits agent skills for what makes them misfire, get ignored, or waste context, checks each finding against the files and the skill's git history, gives each skill a keep, improve, merge, or retire verdict, then makes only the fixes the user picks. Use when the user types /improve-skills or asks to audit, review, improve, tighten, or clean up a skill, a SKILL.md, or a skills repo, or asks why a skill doesn't trigger or doesn't get followed. Not for writing a new skill from scratch.
+description: Audits agent skills for what makes them misfire, get ignored, or waste context, checks each finding against the files and the skill's git history, gives each skill a keep, improve, merge, or retire verdict, then makes only the fixes the user picks. Use when the user types /improve-skills or asks to audit, review, improve, tighten, or clean up a skill, a SKILL.md, or a skills repo, or asks why a skill doesn't trigger or doesn't get followed. Not for writing a new skill from scratch, or for auditing application code (improve-codebase handles that).
 ---
 
 # Improve skills
