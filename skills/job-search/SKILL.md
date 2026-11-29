@@ -114,7 +114,7 @@ Rank the candidates by the "Ranking" section of `preferences.md`, then check the
    - `weak`: missing several; say so, because applying costs an hour and returns nothing.
    - `blocked`: a knock-out from item 1.
 3. **Find the employer's own posting**, for `strong` and `stretch` jobs only, since it's the slowest check. Look for the same job on the company's careers site (Workday, Greenhouse, Lever, iCIMS, or its own pages) and use that URL from here on. A posting with a description and a working apply button there is open. One you can find only on a board is "unconfirmed", not fake; a login wall or a blank page is also unconfirmed, not closed. If the employer's text differs from the board's, judge the fit again from the employer's.
-4. **Note warning signs, as observations.** Posted over 30 days ago, the same role reposted (a match on company and similar role in the records), a description so generic it names no stack, or layoffs you came across along the way (don't search for them). None of these proves a ghost job; say what you saw and let him weigh it.
+4. **Note warning signs, as observations.** Posted over 30 days ago, a description so generic it names no stack, or layoffs you came across along the way (don't search for them). None of these proves a ghost job; say what you saw and let him weigh it.
 
 If no candidate is `strong` or `stretch`, say so, record the ones you checked as `passed` with a reason, and suggest a wider search (adjacent titles, a longer window). Don't pad the list with weak jobs.
 
