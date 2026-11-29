@@ -93,7 +93,7 @@ When an issue can't be finished, leave the work where the user can pick it up:
 - **A PR exists:** comment with what's done, what's blocking, and the next step. Mark it draft (`gh pr ready <pr> --undo`) unless the only blocker is a review.
 - **Nothing worth keeping:** unassign yourself if you claimed it, and comment with what you learned and what's needed, ending with `<!-- agent-waiting-for-reply -->`. It's invisible on GitHub, and step 2 skips the issue until someone replies, so `/loop /issue` won't retry it every round.
 
-**Resuming** (`/issue N` with your open PR): skip the claim, check the branch out in a worktree as `references/branch-mode.md` sets one up, and read the PR and issue comments to learn where it stopped. If the blocker still stands, ask (unattended: report it). Then continue from the first step not done.
+**Resuming** (`/issue N` with your open PR): skip the claim, check the PR's existing branch out in a worktree (`git fetch origin <branch>`, then `git worktree add ../<repo>-issue-N <branch>`; the rest of the Worktree bullet in `references/branch-mode.md` applies), and read the PR and issue comments to learn where it stopped. If the blocker still stands, ask (unattended: report it). Then continue from the first step not done.
 
 ## Report
 
