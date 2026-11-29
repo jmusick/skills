@@ -54,7 +54,9 @@ WORDS = [  # (pattern, suggestion); skipped inside quotes
     (r"\btowards\b", "toward"),
 ]
 NUM_SKIP_BEFORE = re.compile(MONTH + r"\s$|(?:No\.|Route|Zone|Ward|District|Precinct|Room|Suite|Unit|Exit|Channel|Chapter|Page|Section|Issue|Highway|Interstate|SR|Level|Phase|Grade|Title|Article|Item|Lot|Building|Box|Station|Lane|Court|Division|Category|Class|Region|Step|Game|Week|Round|Act|Part|ages?|aged)\s$", re.I)
-ABBREV_BEFORE = re.compile(r"\b(?:Jan|Feb|Aug|Sept?|Oct|Nov|Dec|No|St|Ave|Blvd|Mr|Mrs|Ms|Dr|Jr|Sr|Gov|Sen|Rep|Lt|Sgt|Capt|a\.m|p\.m|U\.S)\.\s$")
+ABBREVS = r"(?:Jan|Feb|Aug|Sept?|Oct|Nov|Dec|No|St|Ave|Blvd|Mr|Mrs|Ms|Dr|Jr|Sr|Gov|Sen|Rep|Lt|Sgt|Capt|a\.m|p\.m|U\.S)\."
+ABBREV_BEFORE = re.compile(r"\b" + ABBREVS + r"\s$")
+ABBREV_DOT = re.compile(r"\b" + ABBREVS)  # their periods don't end a sentence
 NUM_SKIP_AFTER = re.compile(r"(?:a\.m\.|p\.m\.|%|percent|percentage|million|billion|trillion|years? old|months? old|feet|foot|inch(?:es)?|miles?|mph|pounds?|degrees?|yards?|meters?|ounces?|tons?|points?|votes?|pages?\)|to \d|-\d|p\.m|a\.m)", re.I)
 
 
@@ -185,7 +187,8 @@ class Linter:
         paras = [(m.start(), m.group(0)) for m in re.finditer(r"[^\n]+(?:\n(?!\s*\n)[^\n]+)*", t[lo:hi])]
         paras = [(lo + s, p) for s, p in paras if p.strip() and not re.match(r"\s*(?:#|[-*]\s|\*\*\w)", p)]
         for i, (start, para) in enumerate(paras):
-            sents = [s for s in re.split(r"(?<=[.!?])[\"”']?\s+(?=[\"“]?[A-Z0-9])", para.strip()) if s]
+            safe = ABBREV_DOT.sub(lambda m: m.group(0)[:-1] + "\x00", para.strip())
+            sents = [s.replace("\x00", ".") for s in re.split(r"(?<=[.!?])[\"”']?\s+(?=[\"“]?[A-Z0-9])", safe) if s]
             if i == 0 and sents:
                 n = len(sents[0].split())
                 if n > 35:
