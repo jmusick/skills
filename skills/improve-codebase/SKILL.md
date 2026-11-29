@@ -1,6 +1,6 @@
 ---
 name: improve-codebase
-description: Audits a codebase for the few improvements most worth making, weighted toward the files git history says change and break most, checks each finding against the code, and files the ones the user picks as GitHub issues for the issue skill to work. Never edits code. Use when the user types /improve-codebase or asks to audit a codebase, repo, or package, find tech debt, refactoring targets, dead code, or duplication, or asks what is most worth improving. Not for reviewing a diff or PR, or for docs drift, which update-docs handles.
+description: Audits a codebase for the few improvements most worth making, weighted toward the files git history says change and break most, checks each finding against the code, and files the ones the user picks as GitHub issues for the issue skill to work. Never edits code. Use when the user types /improve-codebase or asks to audit a codebase, repo, or package, find tech debt, refactoring targets, dead code, or duplication, or asks what is most worth improving. Not for reviewing a diff or PR, for agent skills or SKILL.md files (improve-skills handles those), or for docs drift, which update-docs handles.
 ---
 
 # Improve the codebase
