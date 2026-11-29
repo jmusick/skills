@@ -121,7 +121,7 @@ def version_files(latest):
             elif base in ("pyproject.toml", "Cargo.toml"):
                 with open(f, encoding="utf-8") as fh:
                     text = fh.read()
-                m = re.search(r'^\[(?:project|package|tool\.poetry)\][^\[]*?^version\s*=\s*"([^"]+)"', text, re.M | re.S)
+                m = re.search(r'^\[(?:project|package|tool\.poetry)\][ \t]*(?:#.*)?$(?:(?!^\[).)*?^version\s*=\s*"([^"]+)"', text, re.M | re.S)
                 version = m.group(1) if m else None
             elif base.endswith(".csproj") or base == "Directory.Build.props":
                 if base.startswith("Assembly-CSharp"):
