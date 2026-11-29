@@ -35,7 +35,7 @@ Upload systems read text, not layout, so keep the master's single column: no tab
 Write `screening-answers.md` in the folder: each question exactly as the form words it, then the answer to paste or select.
 
 - Take every standard answer from `application-answers.md`: contact details, work authorization, sponsorship, relocation, travel, self-identification, the outside-business disclosure (change the company name in its last sentence), and the approved written answers.
-- **Salary**: the midpoint of the posted range, rounded to the nearest $5,000 and never below $80,000. With no range posted, $80,000. State the number and the reason in the file so he can change it.
+- **Salary**: the midpoint of the posted range, rounded to the nearest $5,000 and never below the pay floor in `preferences.md`. With no range posted, the default salary in `application-answers.md`. State the number and the reason in the file so he can change it.
 - **Years with a tool**: count from the resume's dates, and say which jobs the count covers.
 - **Degree**: high school diploma, as `application-answers.md` records it. Where a form allows a note, add his years of professional experience, counted from the resume's dates.
 - A question the answer bank doesn't cover, or a written answer longer than a sentence: draft it from the resume and mark it **new, confirm before using**. It goes through humanize with the cover letter in step 5. When he approves one that will come up again, add it to "Short written answers" in `application-answers.md` with the company and date, so the next form can reuse it.
