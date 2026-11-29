@@ -28,7 +28,7 @@ Then read three recent stories in full for voice, and open that earlier `review.
 Work in this order. Note the date on everything, and log each source you open, with the time and what it turned up, for the "Sources swept" table:
 1. **Follow-ups**: yesterday's held leads, and anything new on stories from the last few days (a route announced, a time changed, a vote taken).
 2. **Reliable sources** in `news-sources.md`.
-3. **Social**: the official Facebook Pages and X accounts it lists, and Facebook event search, in a signed-in browser. Read only: never post, comment, react, message, follow or join, and never reuse images from social posts. If no signed-in browser is available, mark social "not reached" and say so in the report.
+3. **Social**: the official Facebook Pages and X accounts it lists, and Facebook event search, in a signed-in browser. Use the agent's built-in browser (Claude Code's browser pane, Codex's Browser) first, and switch to Chrome or Firefox only when it can't be reached, can't sign in, or a site refuses it. Read only: never post, comment, react, message, follow or join, and never reuse images from social posts. If no signed-in browser is available, mark social "not reached" and say so in the report.
 4. **Promising sources** that haven't produced a story yet.
 
 Don't stop at the first few good leads. Keep sweeping until you have about twice as many story candidates as you mean to draft (12 to 16), because verification and holds cut the list, and a sweep that ends early caps the day before ranking starts.
