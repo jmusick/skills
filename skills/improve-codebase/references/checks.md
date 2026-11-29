@@ -38,7 +38,7 @@ Check this first. Every other fix depends on it.
 - **Special-case growth.** One-off flags, nullable modes, and `if` branches bolted onto a busy function. Often a missing type or a missing separate path.
 - **Size.** Files over roughly 500 lines or functions over roughly 80 are worth a look, not automatically a finding. Ask whether they hold more than one concept. Generated files, data tables, and test fixtures are fine.
 - **Cycles.** Circular imports between modules.
-- Tools: `npx --no madge --circular src` or `npx --no fallow architecture --cycles` (JS/TS), `pydeps --show-cycles` (Python), `go vet ./...`.
+- Tools: `npx --no madge --circular src` or `npx --no fallow architecture --cycles` (JS/TS), `pydeps --show-cycles` (Python). Go's compiler already rejects import cycles.
 
 ## 3. Duplication and consistency
 
