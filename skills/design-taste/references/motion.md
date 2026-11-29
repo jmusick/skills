@@ -75,7 +75,7 @@ Built-in CSS easings are too weak to feel intentional. Use custom curves:
 | Modal, drawer, sheet | 200 to 400ms |
 | Marketing or explanatory sequences | Longer is fine |
 
-Keep interface animation under 300ms. Faster feels more responsive, and perceived speed matters as much as real speed: a fast spinner makes the same load feel shorter.
+Keep interface animation under 300ms, except modals, drawers, and sheets (up to 400ms, as above). Faster feels more responsive, and perceived speed matters as much as real speed: a fast spinner makes the same load feel shorter.
 
 Once one tooltip is open, open neighboring tooltips instantly with no delay and no animation.
 
@@ -130,7 +130,7 @@ Autoplaying motion longer than 5 seconds next to other content needs a pause con
 
 ## 7. Performance
 
-- Animate `transform`, `opacity`, and `filter` only. Never `top`, `left`, `width`, or `height`.
+- Move and reveal things with `transform`, `opacity`, and `filter` only; short color changes on hover are fine. Never `top`, `left`, `width`, or `height`.
 - Name the properties: `transition: transform 200ms, opacity 200ms`. Never `transition: all`; it animates things you didn't mean to and costs performance.
 - Add `will-change` only after you see first-frame stutter, and name the property you animate. Never `will-change: all`.
 - `scale()` scales children too. Scale a wrapper if the text inside shouldn't blur or grow.
