@@ -368,8 +368,11 @@ def check_page(page, html):
                 page.add("WARN", "canonical uses %s but the page is served over %s" % (cu.scheme, fu.scheme))
             elif _norm(canon) != _norm(page.final_url):
                 page.add("INFO", "canonical points to a different URL (%s); right for a duplicate, wrong for a unique page" % canon)
-        if noindex:
-            page.add("WARN", "page has both a canonical and noindex; pick one signal")
+        if noindex and canon and page.kind == "url":
+            if _norm(urllib.parse.urljoin(page.final_url, canon)) != _norm(page.final_url):
+                page.add("WARN", "noindex page canonicalizes to a different URL (%s); the two signals contradict" % canon)
+        elif noindex and canon:
+            page.add("INFO", "noindex page has a canonical (%s); fine if it's this page's own URL, contradictory if it points elsewhere" % canon)
 
     # viewport and language
     vp = ", ".join(p.metas.get("viewport", []))
@@ -528,7 +531,7 @@ def robots_findings(text, add, served_html=False):
     if "googlebot" in groups and "/" in groups["googlebot"]:
         add("FAIL", "robots.txt blocks Googlebot from the whole site")
     for path in groups.get("*", []):
-        if re.search(r"\.(css|js)\b|/_astro|/assets|/static|/_next", path, re.I):
+        if re.match(r"/(?:_astro|assets|static|_next)(?:[/*]|$)", path, re.I) or re.search(r"\.(css|js)\b", path, re.I):
             add("WARN", "robots.txt disallows %s; crawlers need CSS and JS to render pages" % path)
     named = []
     for bot in AI_BOTS:
