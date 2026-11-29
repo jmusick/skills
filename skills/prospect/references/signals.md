@@ -18,7 +18,7 @@ Rank candidates by how much the problem likely costs them in customers. A missin
 | Google profile is unclaimed, or its Website button leads to a dead or unrelated page | "Claim this business" shows on the Maps listing; click the Website button and see where it lands | Marketing: Google Business Profile and local SEO |
 | Doesn't come up when you search for its own category and town | Search "bakery Huron Ohio" and see whether it appears | Marketing: SEO |
 | Facebook Page gone quiet (no posts in months) | The Page's latest post date | Marketing: social media |
-| Mismatched or low-quality logo and branding | A pixelated logo, a different logo on each platform | Branding & Design |
+| Mismatched or low-quality logo and branding | A pixelated logo, a different logo on each platform | Branding & Consulting: logo and brand refresh |
 | Old platform the owner can't update | Footer says an outdated builder, or the site uses Flash or frames | Design & Development: migration |
 
 ## What isn't a signal
