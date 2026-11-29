@@ -43,7 +43,7 @@ Each skill runs with no options. These change what it does. Type them after the 
 | `--unattended` | Runs without stopping to ask, then imports the packet into local dev, syncs it to production and queues the Facebook posts. Anything that would need a decision is held for the editor instead. |
 | `--date YYYY-MM-DD` | Builds the packet for that day instead of today. |
 
-**Files:** `scripts/open_packet.py` opens the day's packet folder and snapshots the site, `scripts/check_packet.py` checks the finished packet against the skill's rules, and `assets/review-template.md` is the editor's review layout.
+**Files:** `scripts/open_packet.py` opens the day's packet folder and snapshots the site, `scripts/check_packet.py` checks the finished packet against the skill's rules, `assets/review-template.md` is the editor's review layout, `references/going-live.md` holds the publishing steps and the unattended rules, and `references/by-hand.md` is the fallback when Python can't run.
 
 ### design-taste
 
