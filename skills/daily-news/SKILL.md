@@ -1,9 +1,9 @@
 ---
 name: daily-news
-description: Runs Firelands Current's daily news budget. Sweeps the paper's sources for new stories, events and updates to published stories, verifies them, drafts the best few with the newsroom skill, and writes a dated review packet (review.md and packet.json) for the editor. With --unattended it also imports the packet into local dev, syncs it to production and queues the Facebook posts. Use when the user types /daily-news, or asks to run the daily news, the news budget or today's story sweep, or to find today's stories for Firelands Current. Don't use it unasked, and never run --unattended unless the user names it.
+description: Runs Firelands Current's daily news budget. Sweeps the paper's sources for new stories, events and updates to published stories, verifies them, drafts the best five to eight with the newsroom skill, and writes a dated review packet (review.md and packet.json) for the editor. With --unattended it also imports the packet into local dev, syncs it to production and queues the Facebook posts. Use when the user types /daily-news, or asks to run the daily news, the news budget or today's story sweep, or to find today's stories for Firelands Current. Don't use it unasked, and never run --unattended unless the user names it.
 compatibility: Built for the firelands-current repository and its project library. Needs Node with wrangler, pdftotext, and a signed-in browser for social sources. Its helper scripts use Python 3, and each has a by-hand fallback.
 ---
-A news budget is the day's list of stories. Find what's new, verify it, draft the best of it, and hand the editor a packet they can approve in a few minutes. Accuracy beats volume: three solid stories are a good day, and five unverified ones are a bad one.
+A news budget is the day's list of stories. Find what's new, verify it, draft the best of it, and hand the editor a packet they can approve in a few minutes. Aim for five to eight stories a day, but accuracy beats volume: never pad the count with an unverified story or an event dressed up as one.
 
 Arguments:
 - A bare `/daily-news` stops at the review packet. Nothing reaches the database, the site or Facebook until the editor says so, because it puts words and images in front of readers under the paper's name.
@@ -34,6 +34,8 @@ Work in this order. Note the date on everything, and log each source you open, w
 3. **Social**: the official Facebook Pages and X accounts it lists, and Facebook event search, in a signed-in browser (the built-in browser, Claude in Chrome or Codex's Browser). Read only: never post, comment, react, message, follow or join, and never reuse images from social posts. If no signed-in browser is available, mark social "not reached" and say so in the report.
 4. **Promising sources** that haven't produced a story yet.
 
+Don't stop at the first few good leads. Keep sweeping until you have about twice as many story candidates as you mean to draft (12 to 16), because verification and holds cut the list, and a sweep that ends early caps the day before ranking starts.
+
 Spend part of the sweep looking for new sources for the thin sections and for places in the coverage area with no source: villages, townships, school districts, libraries, parks, chambers, nonprofits, venues. Add each useful one to `news-sources.md` as one entry in the list it belongs to, with what it's good for and any trap, and edit an existing entry in place when a source changes. Don't add dated sections; the file is a reference read every run, not a log. It's the only repo file you edit.
 
 ## 3. Verify every lead
@@ -51,7 +53,7 @@ A lead you can't verify today goes in the held leads with what's missing. That's
 
 ## 4. Sort, rank and find images
 
-Sort each lead as an **update** (it changes a published story or event; usually first, because a published story that's now wrong is worse than a missing one), a **story**, an **event** (a calendar listing; don't pad one into a story), or a **hold**. Rank stories by urgency (a deadline today or tomorrow), how many readers it affects, how thin its section is, and whether it has an image. Aim for three to five.
+Sort each lead as an **update** (it changes a published story or event; usually first, because a published story that's now wrong is worse than a missing one), a **story**, an **event** (a calendar listing; don't pad one into a story), or a **hold**. Rank stories by urgency (a deadline today or tomorrow), how many readers it affects, how thin its section is, and whether it has an image. Draft the top five to eight; when fewer verified stories exist, draft them all and say in the report which sources ran dry.
 
 Images are nice to have, not required; when two stories are otherwise even, pick the one with a picture. Look first in the media library, then a press kit whose terms cover that file, then openly licensed files (Wikimedia Commons, U.S. federal work) whose license you read on the file's own page. Never use an image just because it's public, and never use an AI-generated one. A CC BY-ND image can't be cropped, so it can only be a body figure. When an agency holds the right image, draft a permission request in `review.md`. Caption what the photo shows, where and when, and end a file photo with "File photo." so it never implies it shows today's event. Credit the creator, source and license. Write alt text under 300 characters that doesn't repeat the caption.
 
