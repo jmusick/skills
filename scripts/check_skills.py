@@ -102,7 +102,9 @@ def check_skill(name):
                             compile(fh.read(), path, "exec")
                     except (SyntaxError, ValueError) as e:
                         errors.append(f"{rel}/{path}: doesn't compile: {e}")
-                    outside = sorted(imports(os.path.join(dirpath, f)) - set(sys.stdlib_module_names) - {"__future__"})
+                    # A script may import another script bundled beside it; that's still the skill's own code.
+                    siblings = {g[:-3] for g in names if g.endswith(".py")}
+                    outside = sorted(imports(os.path.join(dirpath, f)) - set(sys.stdlib_module_names) - {"__future__"} - siblings)
                     if outside:
                         errors.append(f"{rel}/{path}: imports outside the standard library: {', '.join(outside)}")
     for m in re.finditer(r"\b((?:scripts|references|assets)/[\w./-]*\w\.\w+)", text):
