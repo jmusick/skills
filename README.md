@@ -14,7 +14,7 @@ Agent skills I write and use with Claude Code, Codex, and other agents that supp
 | [improve-skills](skills/improve-skills/SKILL.md) | Audits agent skills for what makes them misfire, get ignored, or waste context, with a bundled checker for frontmatter, links, and invocation settings. Checks each finding against the files and the skill's git history, gives each skill a keep, improve, merge, or retire verdict, then makes the fixes you pick. |
 | [interview](skills/interview/SKILL.md) | Interviews you about a project or feature in rounds of questions, each with its recommended answer, until every decision is settled, then writes a spec someone who wasn't there could build from. A fresh reader checks the spec before you get it, and it offers to split the spec into GitHub issues for `issue`. Never builds anything. |
 | [issue](skills/issue/SKILL.md) | Picks an open GitHub issue, works it, reviews it, pauses for you to test it, and commits the change so the issue closes when it's released. It can also work on its own branch with a PR, on several issues in parallel, or unattended. Needs `commit`; uses `update-docs` and Claude Code's `/code-review` when present. |
-| [job-search](skills/job-search/SKILL.md) | Finds jobs that fit Justin on LinkedIn, Indeed, and Sandusky-area employers' sites, checks each against the employer's own posting and his resume, and shows the best three with the fit, gaps, and warning signs. For the ones he picks, it prepares a resume, a cover letter, and screening answers for him to submit himself, then tracks status and quiet applications. Needs `humanize`. |
+| [job-search](skills/job-search/SKILL.md) | Finds jobs that fit Justin from employers' public job feeds (Greenhouse, Lever, Ashby, Workday), a web search of those job systems, and the LinkedIn and Indeed alert links he pastes, with no board browsing, checks each against the employer's own posting and his resume, and shows the best three with the fit, gaps, and warning signs. For the ones he picks, it prepares a resume, a cover letter, and screening answers for him to submit himself, then tracks status and quiet applications. Needs `humanize`. |
 | [music-creation](skills/music-creation/SKILL.md) | Writes, revises, and critiques songs, lyrics, melodies, and arrangements, prepares ready-to-paste Suno packages, and can plan an EP or album. |
 | [newsroom](skills/newsroom/SKILL.md) | Writes, edits, and checks news stories and headlines in AP style, following your publication's house style when the project has one, with story-type playbooks and editor flags. |
 | [prospect](skills/prospect/SKILL.md) | Finds one local business in Stone Dragon Media's coverage area, checks its website, Google profile, and Facebook for a problem SDM can fix, writes a link-free first message from Justin, and sends it by email, contact form, or Facebook only after approval, keeping a record so no one is contacted twice. Needs `humanize` and Claude in Chrome. |
@@ -111,13 +111,15 @@ Each skill runs with no options. These change what it does. Type them after the 
 
 | Option | What it does |
 | --- | --- |
-| `/job-search <focus>` | Narrows the search to a role, `local`, or a named employer. `local` adds the area employers' career pages. |
+| `/job-search <focus>` | Narrows the search to a role, `local`, or a named employer. `local` adds a web search of the area's employers. |
+| `/job-search <links>` | Checks pasted job links or a LinkedIn or Indeed alert email instead of searching. |
+| `/job-search linkedin`, `/job-search indeed` | Also reads one page of that site's search results, which costs far more than the feeds. |
 | `/job-search draft <job>` | Prepares the application for one job (a record, URL, or company name). |
 | `/job-search status` | Lists where each application stands and which have gone quiet. |
 | "I applied to Acme", "Acme rejected me" | Updates that job's record and stops. |
 | "no insurance companies", "raise the floor to $90k" | Saves the preference to `preferences.md`. |
 
-**Files:** `scripts/jobs.py` finds postings already seen, lists applications gone quiet, and names new records. Drafting an application lives in `references/materials.md`.
+**Files:** `scripts/feeds.py` reads the public Greenhouse, Lever, Ashby, and Workday feeds to scan a watch list of employers and to check whether a posting is open, saving its text and flagging hidden text in it. `scripts/jobs.py` finds postings already seen, lists applications gone quiet, names new records, and prints the resume as text. Drafting an application lives in `references/materials.md`.
 
 ### music-creation
 

@@ -6,7 +6,7 @@ Prepare everything one application needs so Justin can review it and submit it h
 
 Find the record with `jobs.py match`. A URL or company with no record goes through steps 3 and 4 of the search first, then gets a record.
 
-If the record was found more than three days ago, open the employer's posting again: if it has closed, set `status: closed`, tell him, and stop. Then read the record's posting text, `application-answers.md`, and the master resume.
+If the record was found more than three days ago, check that the employer's posting is still open with `feeds.py check <url>`; for an `unsupported` or `unknown` result, open it in the browser (a Workday link ending in `/apply` can fail while the posting is live, so check the listing URL without it). If it has closed, set `status: closed`, tell him, and stop. Then read the record's posting (the `postings/` file it names, or the text under `## Posting` in older records), `application-answers.md`, and the resume as text (`jobs.py resume`).
 
 ## 2. See what the application asks
 
@@ -24,11 +24,13 @@ To tailor:
    - the headline under his name, when the posting's title says it more plainly
    - the professional summary (2 or 3 short sentences aimed at this role)
    - the order of the skills, so the posting's must-haves come first
-   - the order of bullets within a job, and wording that mirrors the posting's terms where his experience truly matches them
+   - the order of bullets within a job, and the posting's own names for tools, methods, and the job title where his experience truly matches them
 3. Leave the rest alone: job titles, employers, dates, and locations stay exactly as they are, every job stays, nothing gets added that the master doesn't say, and it stays at two pages or fewer. Any line he'd struggle to explain in an interview comes out.
 4. Build it with a Python that has `python-docx` (ask him before installing it), then export the PDF with LibreOffice: `"C:\Program Files\LibreOffice\program\soffice.exe" --headless --convert-to pdf --outdir <folder> <docx>`. Look at every page before calling it done: a page with one stray line or a heading stranded at the bottom gets fixed.
 
 Upload systems read text, not layout, so keep the master's single column: no tables, text boxes, or images holding content.
+
+**Don't hand the posting back.** Reuse its hard keywords exactly (Java, Spring Boot, AEM, the job title), since screening software matches them literally. Never reuse its casual or company-coined wording ("messy problems", "ship fast", "builder mindset") as his own, and never a run of five or more of its words, or of the company site's, outside quotation marks. A recruiter who sees their own sentences reads the application as generated from the posting. This holds for the resume, the cover letter, and every written answer, and humanize can't catch it, since it never sees the posting.
 
 ## 4. Screening answers
 
@@ -40,13 +42,15 @@ Write `screening-answers.md` in the folder: each question exactly as the form wo
 - **Degree**: high school diploma, as `application-answers.md` records it. Where a form allows a note, add his years of professional experience, counted from the resume's dates.
 - A question the answer bank doesn't cover, or a written answer longer than a sentence: draft it from the resume and mark it **new, confirm before using**. It goes through humanize with the cover letter in step 5. When he approves one that will come up again, add it to "Short written answers" in `application-answers.md` with the company and date, so the next form can reuse it.
 - A TODO in the answer bank that this form needs: ask him once, then fill it in there.
+- A saved written answer reused here: check every number and scope claim in it against the resume first. Saved answers were drafted for other postings, and a figure stretched once to fit one would return as a fact.
+- A field with a character or word limit: count with code, not by eye, state the count next to the answer, and give a shorter version when the limit is tight. Portals cut over-long text without saying so.
 
 ## 5. The cover letter
 
 Write one only when the form has a spot for one or the posting asks for it. An unrequested letter on an Easy Apply flow goes unread.
 
 - 250–350 words in three or four paragraphs, one page.
-- **Open** with the role and one specific reason this employer: something from the posting or the company's own site, not "I am excited to apply."
+- **Open** with the role and one specific reason this employer: a fact from the posting or the company's own site (a product, a customer, a stack), in his words rather than their slogan, not "I am excited to apply."
 - **Middle**: the posting's two or three most important requirements, each matched to real evidence from the resume (a system, a scale, a result). Use his numbers exactly as the resume states them.
 - Mention Stone Dragon Media, Firelands Current, Tagstash, or the Hidden Lodge platform when the role values what they show (owning a product end to end, client work, web or CMS work, starting something), in a sentence, not a paragraph.
 - **Close** with one plain line asking to talk.

@@ -6,11 +6,15 @@ Usage:
   python jobs.py due <jobs folder> [--days 14] [--today YYYY-MM-DD]
   python jobs.py list <jobs folder> [--status S ...]
   python jobs.py slug --company C --role R
+  python jobs.py resume <file.docx>
 
 --batch takes a JSON list of postings, each an object with any of company, role,
 url, job_id, and checks them all in one pass.
 
-Prints JSON. Reads only; never writes to the folder. Files it can't parse are listed
+resume prints a .docx as plain text, a paragraph per line with list items marked, so
+reading the master resume costs a fraction of reading its PDF.
+
+Prints JSON (resume prints text). Reads only; never writes to the folder. Files it can't parse are listed
 under `unreadable_records`: check those by hand, since one may be the posting.
 Records are the `<company>-<role>.md` files with YAML-style front matter; anything
 without front matter or a `company` field is skipped.
@@ -22,6 +26,8 @@ import json
 import os
 import re
 import sys
+import xml.etree.ElementTree as ET
+import zipfile
 
 FIELDS = ("company", "role", "status", "fit", "url", "board_url", "job_id", "location", "pay",
           "source", "found", "applied", "updated", "follow_ups")
@@ -222,6 +228,28 @@ def slug(company, role):
     return {"file": f"{name}.md", "folder": name}
 
 
+W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+
+
+def resume_text(path):
+    try:
+        with zipfile.ZipFile(path) as z:
+            root = ET.fromstring(z.read("word/document.xml"))
+    except (OSError, KeyError, zipfile.BadZipFile, ET.ParseError) as e:
+        sys.exit(f"Can't read {path} as a .docx: {e}")
+    lines = []
+    for para in root.iter(W + "p"):
+        pieces = {W + "t": None, W + "tab": "\t", W + "br": "\n"}
+        text = "".join((t.text or "") if pieces[t.tag] is None else pieces[t.tag]
+                       for t in para.iter() if t.tag in pieces).strip()
+        if text:
+            style = para.find(f"{W}pPr/{W}pStyle")
+            bullet = para.find(f"{W}pPr/{W}numPr") is not None or bool(
+                style is not None and re.search(r"bullet|list", style.get(W + "val", ""), re.I))
+            lines.append(("- " if bullet else "") + text)
+    return "\n".join(lines)
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -240,8 +268,14 @@ def main():
     s = sub.add_parser("slug")
     s.add_argument("--company", required=True)
     s.add_argument("--role", required=True)
+    r = sub.add_parser("resume")
+    r.add_argument("docx")
     args = p.parse_args()
 
+    if args.cmd == "resume":
+        sys.stdout.reconfigure(encoding="utf-8")
+        print(resume_text(args.docx))
+        return
     if args.cmd == "slug":
         print(json.dumps(slug(args.company, args.role), indent=2))
         return
