@@ -215,6 +215,8 @@ job-search had no upstream skill: it follows the preferences Justin set in an in
 
 On 2026-11-29 every source was checked against its pin. Only career-ops had changed, and its new rows below are pinned to that day's commit. The skill was rebuilt that day to stop browsing LinkedIn and Indeed, the token cost that got it removed in v0.18.0. It now reads employers' public job feeds the way the most-used skills do, so new sources came in for that.
 
+On 2026-12-04 Justin narrowed it, in an interview, to applying for one job he links: the search went (the watch-list scan, web search, ranking, alert links, and follow-up drafting), so the career-ops scan and follow-up rows and the gagangulyani, proficiently job-search, right-fit, and areeves9 rows now describe parts that are gone. Filling the form in his browser and stopping at Submit, which was considered and not adopted below, came in at his request; no new sources were read for it.
+
 Pins are the commits reviewed on 2026-11-12 unless a row's pin is newer. **Track** marks the sources worth checking for updates; the rest are credited only. No text was copied.
 
 | Source | Path | Pin | License | Track | Contributed |
@@ -248,7 +250,7 @@ Pins are the commits reviewed on 2026-11-12 unless a row's pin is newer. **Track
 | [kevin-2023-code/job-agent](https://github.com/kevin-2023-code/job-agent) | [plugins/claude/skills/job-scan/SKILL.md](https://github.com/kevin-2023-code/job-agent/blob/da08f67750e5/plugins/claude/skills/job-scan/SKILL.md) | `da08f67750e5` | MIT |  |  |
 | [ArsenOria/tau-job-research-skills](https://github.com/ArsenOria/tau-job-research-skills) | [skills/job-research/SKILL.md](https://github.com/ArsenOria/tau-job-research-skills/blob/2a392787bf09/skills/job-research/SKILL.md) | `2a392787bf09` | MIT |  |  |
 
-Considered, not adopted: filling and submitting forms in the browser (Justin submits himself), a weighted 1–5 score (three buckets read faster on a three-job list), repeated ATS keyword-scoring passes (terms are mirrored only where they're true), scheduled daily runs and Gmail scanning for rejections (he runs it on demand), and interview prep and outcome-learning modes (out of scope for now). In the 2026-11-29 rebuild, also not adopted: reading LinkedIn's logged-out job pages with a script, as advaithsarva's linkedin-jobs and alabenkhlifa's JobHunter do (it breaks LinkedIn's terms and gets rate-limited), a paid scraping service (ArsenOria's Scout), scanning thousands of companies blind (gagangulyani's YC list; a watch list grown from real finds fits one person), and a full port of posting_guard.
+Considered, not adopted: submitting forms in the browser (Justin submits himself; filling them was adopted on 2026-12-04), a weighted 1–5 score (three buckets read faster on a three-job list), repeated ATS keyword-scoring passes (terms are mirrored only where they're true), scheduled daily runs and Gmail scanning for rejections (he runs it on demand), and interview prep and outcome-learning modes (out of scope for now). In the 2026-11-29 rebuild, also not adopted: reading LinkedIn's logged-out job pages with a script, as advaithsarva's linkedin-jobs and alabenkhlifa's JobHunter do (it breaks LinkedIn's terms and gets rate-limited), a paid scraping service (ArsenOria's Scout), scanning thousands of companies blind (gagangulyani's YC list; a watch list grown from real finds fits one person), and a full port of posting_guard.
 
 ## music-creation
 

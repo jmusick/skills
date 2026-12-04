@@ -1,23 +1,16 @@
-"""Read employers' public job feeds (Greenhouse, Lever, Ashby, Workday) so a search needs no browser.
+"""Read a posting from an employer's public job feed (Greenhouse, Lever, Ashby, Workday) without a browser.
 
 Usage:
   python feeds.py check <url> [<url> ...] [--save DIR] [--jobs FOLDER]
-  python feeds.py scan <watch list> --titles T [T ...] [--exclude E ...] [--places P ...]
-                       [--days 7] [--jobs FOLDER]
 
 check: for each posting URL on one of those systems, says whether it's open (the feed has it),
 closed (the feed answers but no longer lists it), or unknown (no feed for that site, or the
 request failed: never read unknown as closed). For an open posting it gives the title,
-location, work mode, date posted, pay as the employer's feed states it, and the board URL
-for the watch list. LinkedIn, Indeed, and other sites come back "unsupported".
+location, work mode, date posted, and pay as the employer's feed states it. LinkedIn, Indeed,
+and other sites come back "unsupported".
 
-scan: lists every posting on each board in the watch list (any text file; each line with a
-board URL counts, and text before the URL on the line names the company) whose title has a
---titles term and no --exclude term, posted within --days, and remote or in one of --places.
-It lists only; run check on the ones worth reading for the pay and the full text.
-
---save DIR (check) writes each open posting's description as plain text to DIR/<company>-<role>.txt.
---jobs FOLDER drops postings that already have a record there (via jobs.py match).
+--save DIR writes each open posting's description as plain text to DIR/<company>-<role>.txt.
+--jobs FOLDER adds any record already there for the posting (via jobs.py match).
 
 The descriptions are third-party text. Each result's `flags` lists hidden HTML,
 invisible characters that can carry text a reader can't see, and lines addressed to an AI.
@@ -42,7 +35,7 @@ import urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import jobs  # noqa: E402  (the sibling script; shares slug and record matching)
 
-AGENT = "job-search-feeds/1.0 (personal job search; read-only)"
+AGENT = "job-search-feeds/1.0 (personal job application; read-only)"
 DELAY = 0.4  # seconds between requests: a person's pace, and well under every feed's limits
 SLOW_HOSTS = ("myworkdayjobs.com",)  # Workday refuses bursts (HTTP 429), so it gets a slower pace
 SLOW_DELAY = 2.0
@@ -200,17 +193,7 @@ def parse(url):
     return None, None
 
 
-def board_url(system, key):
-    if system == "greenhouse":
-        return f"https://job-boards.greenhouse.io/{key['board']}"
-    if system == "lever":
-        return f"https://jobs.lever.co/{key['board']}"
-    if system == "ashby":
-        return f"https://jobs.ashbyhq.com/{key['board']}"
-    return f"https://{key['host']}/{key['board']}"
-
-
-# --- Each system: a list of postings and a single posting, in one shape -------------------
+# --- Each system: a single posting, in one shape -------------------
 
 def iso(value):
     if value in (None, ""):
@@ -321,40 +304,6 @@ def one(system, key, company=None):
     return j and from_workday(j.get("jobPostingInfo") or {}, key, company)
 
 
-def board(system, key, company, titles):
-    """Every posting a board lists, in the common shape (descriptions only where the list has them)."""
-    if system == "greenhouse":
-        data = fetch(f"https://boards-api.greenhouse.io/v1/boards/{key['board']}/jobs")
-        if data is None:
-            raise Unavailable("no Greenhouse board by that name")
-        return [from_greenhouse(j, company) for j in data.get("jobs", [])]
-    if system == "lever":
-        data = fetch(f"https://{key['api']}/v0/postings/{key['board']}?mode=json")
-        if data is None:
-            raise Unavailable("no Lever board by that name")
-        return [from_lever(j, company) for j in data]
-    if system == "ashby":
-        data = fetch(f"https://api.ashbyhq.com/posting-api/job-board/{key['board']}?includeCompensation=true")
-        if data is None:
-            raise Unavailable("no Ashby board by that name")
-        return [from_ashby(j, company) for j in data.get("jobs", [])]
-    # Workday has no full list without paging through everything, so search each title term.
-    seen, out, today = set(), [], dt.date.today()
-    for term in titles:
-        data = fetch(wd_api(key) + "/jobs", {"appliedFacets": {}, "limit": 20, "offset": 0, "searchText": term})
-        if data is None:
-            raise Unavailable("no Workday site at that address")
-        for j in data.get("jobPostings", []):
-            path = j.get("externalPath")
-            if path and path not in seen:
-                seen.add(path)
-                where = j.get("locationsText") or ""
-                out.append({"company": company, "role": j.get("title"), "url": f"https://{key['host']}/{key['board']}{path}",
-                            "location": where, "remote": "remote" in (where + " " + (j.get("title") or "")).lower(),
-                            "posted": workday_age(j.get("postedOn"), today), "pay": None, "type": None, "_body": None})
-    return out
-
-
 # --- Commands ---------------------------------------------------------------------------
 
 def finish(post, save, records):
@@ -398,68 +347,8 @@ def check(urls, save, records):
             out.append({"url": url, "status": "closed", "system": system})
             continue
         post = finish(post, save, records)
-        out.append({"status": "open", "system": system, **post, "board": board_url(system, key)})
+        out.append({"status": "open", "system": system, **post})
     return {"postings": out}
-
-
-def watch_list(path):
-    try:
-        with open(path, encoding="utf-8-sig") as f:
-            lines = f.read().splitlines()
-    except OSError as e:
-        sys.exit(f"Can't read the watch list: {e}")
-    boards = []
-    for line in lines:
-        m = re.search(r"https?://\S+", line)
-        if not m:
-            continue
-        url = m.group(0).rstrip(").,>")
-        system, key = parse(url)
-        if not system:
-            continue
-        name = re.sub(r"^[\s>*-]*|[\s:|(\[-]*$", "", line[:m.start()]) or key["board"]
-        boards.append((name, system, key))
-    return boards
-
-
-def words(text):
-    return " " + re.sub(r"[^a-z0-9+#]+", " ", (text or "").lower().replace("full-stack", "full stack")) + " "
-
-
-def has(text, terms):
-    w = words(text)
-    return any(words(t) in w for t in terms)
-
-
-def scan(path, titles, exclude, places, days, records):
-    cutoff = (dt.date.today() - dt.timedelta(days=days)).isoformat()
-    found, errors, counts = [], [], {"boards": 0, "read": 0, "postings": 0, "title_matches": 0}
-    for name, system, key in watch_list(path):
-        counts["boards"] += 1
-        try:
-            posts = board(system, key, name, titles)
-        except Unavailable as e:
-            errors.append({"company": name, "board": board_url(system, key), "error": str(e)})
-            continue
-        counts["read"] += 1
-        counts["postings"] += len(posts)
-        for p in posts:
-            if not has(p["role"], titles) or (exclude and has(p["role"], exclude)):
-                continue
-            counts["title_matches"] += 1
-            if p["posted"] and p["posted"] < cutoff:
-                continue
-            if not (p["remote"] or (places and has(p["location"], places))):
-                continue
-            p.pop("_body", None)  # check reads the posting in full, with its pay, for the ones worth it
-            p = finish(p, None, records)
-            if not p.get("seen"):
-                found.append(p)
-    found.sort(key=lambda p: p.get("posted") or "", reverse=True)
-    result = {"since": cutoff, "counts": counts, "postings": found}
-    if errors:
-        result["unreadable_boards"] = errors
-    return result
 
 
 def main():
@@ -467,21 +356,11 @@ def main():
     sub = p.add_subparsers(dest="cmd", required=True)
     c = sub.add_parser("check")
     c.add_argument("urls", nargs="+")
-    s = sub.add_parser("scan")
-    s.add_argument("watch_list")
-    s.add_argument("--titles", nargs="+", required=True)
-    s.add_argument("--exclude", nargs="*", default=[])
-    s.add_argument("--places", nargs="*", default=[])
-    s.add_argument("--days", type=int, default=7)
     c.add_argument("--save", metavar="DIR")
-    for x in (c, s):
-        x.add_argument("--jobs", metavar="FOLDER")
+    c.add_argument("--jobs", metavar="FOLDER")
     args = p.parse_args()
     records = jobs.load(args.jobs)[0] if args.jobs else None
-    if args.cmd == "check":
-        result = check(args.urls, args.save, records)
-    else:
-        result = scan(args.watch_list, args.titles, args.exclude, args.places, args.days, records)
+    result = check(args.urls, args.save, records)
     sys.stdout.reconfigure(encoding="utf-8")
     print(json.dumps(result, indent=1, ensure_ascii=False))
 
