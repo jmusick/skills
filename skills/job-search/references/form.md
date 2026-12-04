@@ -1,6 +1,6 @@
 # Filling the form
 
-Fill the application in Chrome with the drafts he approved, working in the tab step 4 opened, and stop at Submit.
+Fill the application in the browser with the drafts he approved, working in the tab step 4 opened, and stop at Submit.
 
 ## Keep it cheap
 
@@ -10,7 +10,7 @@ Every page read stays in the conversation and is re-read on each later step. Fin
 
 - **Plain facts** from `screening-answers.md` and `application-answers.md`: name, contact details, links, work history, work authorization, sponsorship, self-identification, how he heard about the job. Fill them without asking.
 - **Approved answers**: the answers, salary, and knock-out answers he approved in step 5, exactly as approved.
-- **Uploads**: the resume and cover letter files he approved (the PDFs, unless the site takes only DOCX), through `file_upload`, using the files' full paths. A site that parses the resume into fields (Workday, many Indeed forms) gets its parsed fields checked against the master resume: fix wrong titles, dates, and employers, and fill what it dropped.
+- **Uploads**: the resume and cover letter files he approved (the PDFs, unless the site takes only DOCX), through the browser's upload tool (`file_upload` in Chrome), using the files' full paths. A browser with no upload tool, such as Claude Code's browser pane, leaves the upload to him: stop at it, give him each file's full path to attach there himself, and go on when he says it's attached. A site that parses the resume into fields (Workday, many Indeed forms) gets its parsed fields checked against the master resume: fix wrong titles, dates, and employers, and fill what it dropped.
 - **Prefilled fields** (Indeed and LinkedIn fill from his profile): check each against `application-answers.md` and fix what's out of date.
 - **Optional fields** the answer bank doesn't cover: leave blank and list them at the Submit stop.
 

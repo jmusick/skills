@@ -1,7 +1,7 @@
 ---
 name: job-search
-description: Helps Justin Musick apply to one job from a link he pastes (Indeed, LinkedIn, or an employer's own posting). Reads the posting, flags knock-outs, prepares a tailored resume, cover letter, and screening answers when they're needed, fills the application form in his Chrome once he approves them, and stops at Submit for him. Logs every job in his job-search folder and tracks where each application stands. Use when the user types /job-search, pastes a job link and asks for help applying, asks to fill out a job application, tailor a resume or write a cover letter for a posting, or check on applications, or says he applied to, heard from, or was rejected by an employer. Never clicks Submit.
-compatibility: Calls the humanize skill. Fills forms through Claude in Chrome, in his own signed-in Chrome. Needs network access to read Greenhouse, Lever, Ashby, and Workday postings, and python-docx and LibreOffice to build a tailored resume or a cover letter.
+description: Helps Justin Musick apply to one job from a link he pastes (Indeed, LinkedIn, or an employer's own posting). Reads the posting, flags knock-outs, prepares a tailored resume, cover letter, and screening answers when they're needed, fills the application form in the agent's built-in browser (or his Chrome) once he approves them, and stops at Submit for him. Logs every job in his job-search folder and tracks where each application stands. Use when the user types /job-search, pastes a job link and asks for help applying, asks to fill out a job application, tailor a resume or write a cover letter for a posting, or check on applications, or says he applied to, heard from, or was rejected by an employer. Never clicks Submit.
+compatibility: Calls the humanize skill. Fills forms in the agent's built-in browser (Claude Code's browser pane or Codex's Browser), falling back to Claude in Chrome in his own signed-in Chrome. Needs network access to read Greenhouse, Lever, Ashby, and Workday postings, and python-docx and LibreOffice to build a tailored resume or a cover letter.
 ---
 
 # Job search
@@ -34,7 +34,7 @@ Two scripts, both run as `python <this skill's directory>/scripts/<name>`:
 - `scripts/jobs.py` reads the records: `match` finds a job already on record (and lists his other records at that company), `due` lists quiet applications, `list` lists by status, `slug --company C --role R` names a new record, and `resume <docx>` prints the resume as text.
 - `scripts/feeds.py check <url> --save <folder>/postings --jobs <folder>/jobs` reads a Greenhouse, Lever, Ashby, or Workday posting through its public feed, with no browser: open, closed, or unknown, its pay and location, and its text saved to `postings/`. "Unknown" is never "closed". `flags` lists hidden text and lines aimed at an AI; `seen` and `other_records_here` are `jobs.py match`'s `matches` and `same_company`.
 
-"Chrome" means Claude in Chrome, in his signed-in profile. The first time a step needs it, load its tools in one ToolSearch call with `file_upload` among them, since step 6 uploads files.
+"The browser" means the agent's built-in one (Claude Code's browser pane, Codex's Browser). Fall back to his own Chrome through Claude in Chrome only when the built-in one can't be reached, he can't sign in there, or a site refuses it; for Chrome, load its tools in one ToolSearch call with `file_upload` among them, since step 6 uploads files. Keep one application in one browser from step 4 on: a form half-filled in one isn't in the other. The built-in browser keeps its own sign-ins, apart from Chrome's, so a site may ask him to sign in there once.
 
 A record:
 
@@ -82,11 +82,11 @@ Read `preferences.md`, the resume as text (`jobs.py resume <folder>/resume/justi
 
 ## 2. Read the posting
 
-- **On Greenhouse, Lever, Ashby, or Workday**: `feeds.py check <url> --save <folder>/postings --jobs <folder>/jobs`, then read the saved file, and handle `seen` and `other_records_here` as in step 1. If it says closed, write a `closed` record, tell him, and stop. For `unknown`, read it in Chrome; a Workday link ending in `/apply` can fail while the posting is live, so try the listing URL without it.
+- **On Greenhouse, Lever, Ashby, or Workday**: `feeds.py check <url> --save <folder>/postings --jobs <folder>/jobs`, then read the saved file, and handle `seen` and `other_records_here` as in step 1. If it says closed, write a `closed` record, tell him, and stop. For `unknown`, read it in the browser; a Workday link ending in `/apply` can fail while the posting is live, so try the listing URL without it.
 - **On LinkedIn or Indeed**: web-search the company and title for the employer's own posting (a careers page, or one of the four systems above); an Indeed posting's "Apply on company site" link leads there too. If it turns up, read that one and apply there, keeping the board's link as `board_url`. If not, read the board's posting.
-- **Anywhere else** (a company careers page): read it in Chrome.
+- **Anywhere else** (a company careers page): read it in the browser.
 
-To read a posting in Chrome, open it in a new tab and take its text (`get_page_text`), not a screenshot or the page's whole tree. Save the text to `postings/<slug>.txt` with the URL and date at the top. When step 1 matched only by link, run `jobs.py match <folder>/jobs --company C --role R` now and handle a match as in step 1: the same job may be on record from another board.
+To read a posting in the browser, open it in a new tab and take its text (`get_page_text`), not a screenshot or the page's whole tree. Save the text to `postings/<slug>.txt` with the URL and date at the top. When step 1 matched only by link, run `jobs.py match <folder>/jobs --company C --role R` now and handle a match as in step 1: the same job may be on record from another board.
 
 Then write the `found` record, named with `jobs.py slug`.
 
@@ -107,9 +107,9 @@ With no knock-out, show the line and go on. With a knock-out, show it and ask wh
 
 ## 4. See the form
 
-Open the application in Chrome and list what it asks: the fields, the questions, the uploads it takes, and whether it has a spot for a cover letter. Read it as a list of fields (`find` or `read_page` with the interactive filter). Workday and some other sites want a sign-in or an account first. Most forms with several pages (Workday, Easy Apply, most Indeed forms) won't show the next page until this one is filled, so list the first page only and don't fill ahead of step 5: step 6 handles later questions when it reaches them.
+Open the application in the browser and list what it asks: the fields, the questions, the uploads it takes, and whether it has a spot for a cover letter. Read it as a list of fields (`find` or `read_page` with the interactive filter). Workday and some other sites want a sign-in or an account first. Most forms with several pages (Workday, Easy Apply, most Indeed forms) won't show the next page until this one is filled, so list the first page only and don't fill ahead of step 5: step 6 handles later questions when it reaches them.
 
-For a job only on LinkedIn, ask first whether to fill its Easy Apply form. On a no, prepare for the usual questions instead (work authorization, sponsorship, years with the posting's main tools, salary, start date, relocation, how he heard about the job) and say the real form may ask more. If Chrome isn't connected, do the same and tell him the form can be filled once it is.
+For a job only on LinkedIn, ask first whether to fill its Easy Apply form. On a no, prepare for the usual questions instead (work authorization, sponsorship, years with the posting's main tools, salary, start date, relocation, how he heard about the job) and say the real form may ask more. If no browser can be reached, do the same and tell him the form can be filled once it is.
 
 ## 5. Drafts and review
 
@@ -126,7 +126,7 @@ End it by asking for the go-ahead, even when nothing new was written, and fix wh
 
 ## 6. Fill the form
 
-On his go-ahead, read [references/form.md](references/form.md) and fill the form in Chrome with the approved drafts. Stop at the page with the final Submit button and show him:
+On his go-ahead, read [references/form.md](references/form.md) and fill the form in the browser with the approved drafts. Stop at the page with the final Submit button and show him:
 - what was entered, briefly, and which files were uploaded
 - any field left blank, and why
 - anything to check on the page before he submits

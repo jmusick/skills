@@ -215,7 +215,7 @@ job-search had no upstream skill: it follows the preferences Justin set in an in
 
 On 2026-11-29 every source was checked against its pin. Only career-ops had changed, and its new rows below are pinned to that day's commit. The skill was rebuilt that day to stop browsing LinkedIn and Indeed, the token cost that got it removed in v0.18.0. It now reads employers' public job feeds the way the most-used skills do, so new sources came in for that.
 
-On 2026-12-04 Justin narrowed it, in an interview, to applying for one job he links: the search went (the watch-list scan, web search, ranking, alert links, and follow-up drafting), so the career-ops scan and follow-up rows and the gagangulyani, proficiently job-search, right-fit, and areeves9 rows now describe parts that are gone. Filling the form in his browser and stopping at Submit, which was considered and not adopted below, came in at his request; no new sources were read for it.
+On 2026-12-04 Justin narrowed it, in an interview, to applying for one job he links: the search went (the watch-list scan, web search, ranking, alert links, and follow-up drafting), so the career-ops scan and follow-up rows and the gagangulyani, proficiently job-search, right-fit, and areeves9 rows now describe parts that are gone. Filling the form in his browser and stopping at Submit, which was considered and not adopted below, came in at his request; no new sources were read for it. Later that day, also at his request, filling moved from his Chrome to the agent's built-in browser, with Chrome as the fallback.
 
 Pins are the commits reviewed on 2026-11-12 unless a row's pin is newer. **Track** marks the sources worth checking for updates; the rest are credited only. No text was copied.
 
