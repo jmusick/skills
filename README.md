@@ -113,7 +113,7 @@ Each skill runs with no options. These change what it does. Type them after the 
 | --- | --- |
 | `/job-search <url>` | Applies to one job: reads the posting, checks knock-outs, prepares the drafts for your OK, fills the form in Chrome, and stops at Submit. A LinkedIn link is applied to on the employer's own site when the job is there; Easy Apply gets filled only when you say so. |
 | `/job-search <company>` | Picks up a job already on record, such as one drafted and not yet sent. |
-| `/job-search status` | Lists drafted, applied, and interviewing jobs and the ones gone quiet, and offers to close those quiet for 30 days. |
+| `/job-search status` | Lists drafted, applied, and interviewing jobs and the ones gone quiet, and offers to mark those quiet for 30 days as ghosted. |
 | "I applied to Acme", "Acme rejected me" | Updates that job's record and stops. |
 | "no insurance companies", "raise the floor to $90k" | Saves the preference to `preferences.md`. |
 

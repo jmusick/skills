@@ -2,14 +2,10 @@
 
 Usage:
   python jobs.py match <jobs folder> [--company C] [--role R] [--url URL] [--job-id ID]
-  python jobs.py match <jobs folder> --batch <file.json | ->
   python jobs.py due <jobs folder> [--days 14] [--today YYYY-MM-DD]
   python jobs.py list <jobs folder> [--status S ...]
   python jobs.py slug --company C --role R
   python jobs.py resume <file.docx>
-
---batch takes a JSON list of postings, each an object with any of company, role,
-url, job_id, and checks them all in one pass.
 
 resume prints a .docx as plain text, a paragraph per line with list items marked, so
 reading the master resume costs a fraction of reading its PDF.
@@ -163,33 +159,6 @@ def match(records, posting):
     return {"matches": hits, "same_company": company_history}
 
 
-def label(posting):
-    """Name a batch posting in the output by company and role, falling back to its URL or ID."""
-    named = {k: posting[k] for k in ("company", "role") if posting[k]}
-    return named or {k: posting[k] for k in ("url", "job_id") if posting[k]}
-
-
-def read_batch(source):
-    try:
-        if source == "-":
-            raw = sys.stdin.buffer.read().decode("utf-8-sig")
-        else:
-            with open(source, encoding="utf-8-sig") as f:
-                raw = f.read()
-        data = json.loads(raw)
-    except (OSError, UnicodeDecodeError, ValueError) as e:
-        sys.exit(f"Can't read the --batch postings: {e}")
-    if isinstance(data, dict):
-        data = [data]
-    if not isinstance(data, list) or not all(isinstance(c, dict) for c in data):
-        sys.exit("--batch needs a JSON list of posting objects")
-    postings = [{k: (str(c[k]) if c.get(k) is not None else None) for k in POSTING_KEYS} for c in data]
-    empty = [i for i, c in enumerate(postings) if not (c["url"] or c["job_id"] or c["company"])]
-    if empty:
-        sys.exit(f"--batch postings at positions {empty} have no url, job_id, or company")
-    return postings
-
-
 def due(records, days, today):
     cutoff = today - dt.timedelta(days=days)
     out, unreadable = [], []
@@ -257,7 +226,6 @@ def main():
     m.add_argument("folder")
     for key in POSTING_KEYS:
         m.add_argument(f"--{key.replace('_', '-')}", dest=key)
-    m.add_argument("--batch", metavar="FILE", help="JSON list of postings; - reads stdin")
     d = sub.add_parser("due")
     d.add_argument("folder")
     d.add_argument("--days", type=int, default=14)
@@ -282,14 +250,9 @@ def main():
     records, skipped = load(args.folder)
     if args.cmd == "match":
         posting = {k: getattr(args, k) for k in POSTING_KEYS}
-        if args.batch:
-            if any(posting.values()):
-                p.error("use --batch or the single-posting flags, not both")
-            result = {"results": [{"posting": label(c), **match(records, c)} for c in read_batch(args.batch)]}
-        elif posting["url"] or posting["job_id"] or posting["company"]:
-            result = match(records, posting)
-        else:
-            p.error("match needs --batch or at least one of --url, --job-id, --company")
+        if not (posting["url"] or posting["job_id"] or posting["company"]):
+            p.error("match needs at least one of --url, --job-id, --company")
+        result = match(records, posting)
     elif args.cmd == "due":
         result = due(records, args.days, args.today)
     else:
