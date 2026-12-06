@@ -18,7 +18,7 @@ If the user asks for several businesses, run the loop once per business, each wi
 
 ## The outreach folder
 
-Records live in `C:\Users\JD\projects\stone-dragon-media\Outreach\` unless the user names another folder. Create it on first use. Run the scripts as `python <this skill's directory>/scripts/<script>`.
+Records live in `C:\Users\JD\projects\stone-dragon-media\Outreach\` unless the user names another folder. Run the scripts as `python <this skill's directory>/scripts/<script>`.
 
 - `sender.md`: Justin's details for signatures and forms: name, title, phone, the email address to send from (always stonedragonmedia@gmail.com), a mailing address for emails (see step 5), and which Facebook identity to message from. On a first run, or when a field the message needs is missing, ask for it once and save it. Don't guess any of it.
 - One file per business, `<town>-<business-slug>.md`:
@@ -69,21 +69,15 @@ Leave out, without researching further:
 
 ## 2. Check the records
 
-A business may be filed under another name (an LLC, an owner's name) that only its website, phone, or Page gives away, so a script does the check. Check all the candidates in one call, as a JSON list in a file or on stdin (`-`):
+A business may be filed under another name (an LLC, an owner's name) that only its website, phone, or Page gives away, so a script does the check. Check all the candidates in one call: `scripts/outreach.py match <outreach folder> --batch -`, with a JSON list on stdin of objects holding whichever of `name`, `website`, `phone`, `facebook`, and `email` you have.
 
-```bash
-python <this skill's directory>/scripts/outreach.py match <outreach folder> --batch - <<'EOF'
-[{"name": "Maple Street Bakery", "website": "maplestreetbakery.com", "phone": "(419) 555-0100", "facebook": "facebook.com/maplestreetbakery"}]
-EOF
-```
-
-For one business, the flags `--name`, `--website`, `--phone`, `--facebook`, and `--email` work too. Each match lists the fields it matched on; a `similar name` match alone is a lead to compare by eye, not proof. Drop any candidate that already has a record, whatever its status. When the user named the business and it has a record, show them the record and ask what they want to do.
+Each match lists the fields it matched on; a `similar name` match alone is a lead to compare by eye, not proof. Drop any candidate that already has a record, whatever its status. When the user named the business and it has a record, show them the record and ask what they want to do.
 
 ## 3. Check the strongest candidates
 
 Rank the candidates by the costliest problem their listings hint at, then check them one at a time, strongest first, against `references/signals.md`. Stop at the first with a confirmed problem SDM fixes and a channel you can use (step 4); checking all eight costs an hour for the same answer. Between two that hold up, prefer the visibly engaged owner (replies to reviews, recent posts, updated hours), who reads messages.
 
-Read pages as text (a fetch or the browser's page-text tool) rather than screenshots, which are slower and costlier. Use Justin's signed-in Chrome for Facebook, which walls off signed-out browsers (search Pages for the name before writing "no Facebook Page"), and for the phone-width check. Click every link on the Google profile: a Website button leading to a dead or unrelated page is easy to miss. The message names one of these problems to the owner, and getting it wrong costs the whole pitch, so every problem has to be one you saw yourself on this run.
+Read pages as text (a fetch or the browser's page-text tool) rather than screenshots, which are slower and costlier. Use Justin's signed-in Chrome for Facebook, which walls off signed-out browsers (search Pages for the name before writing "no Facebook Page"), and for the phone-width check. Click every link on the Google profile: a Website button leading to a dead or unrelated page is easy to miss. The message names one of these problems to the owner, and getting it wrong costs the whole pitch, so every problem has to be one you saw yourself on this run, never a guess at their traffic or sales.
 
 If none of them has a real problem, say so, write `passed` records for the ones you checked, and offer another town or industry. Don't stretch a weak case.
 
@@ -108,20 +102,20 @@ Write it to the owner, as Justin, in his own plain voice: a local business owner
 The message, in this order:
 1. A greeting by name if the business's own site or Page names the owner, otherwise to the business ("Hi Maple Street Bakery team").
 2. Who Justin is, in one sentence: founder of Stone Dragon Media, a web design and digital strategy company in Sandusky (adjust "in Sandusky" to "nearby" or "here in the area" for other towns).
-3. The specific thing you noticed and what it likely costs them, in a sentence or two. Describe it as an observation, not a verdict, and never insult their work: "When I opened your site on my phone, the menu ran off the screen" rather than "Your website is outdated."
+3. The specific thing you noticed and what it likely costs them, in a sentence or two. Describe it as an observation in a customer's terms, never a verdict or jargon, and never insult their work: "When I opened your site on my phone, the menu ran off the screen," not "Your website is outdated" or "Your site lacks a responsive viewport."
 4. What SDM would do about it, concretely.
 5. One sentence on what else SDM does, and only if it fits, a short mention of advertising in Firelands Current (see below).
 6. One low-pressure ask, by default an offer to send a few notes on what he found ("Want me to send them over?"). A yes is easy to give and shows real interest; a call can come after. Offer a free conversation instead only when the problem needs talking through. Don't offer both: two asks split the reply. Invite a reply on this same channel.
 7. An opt-out line in plain words, such as "If this isn't useful, just let me know and I won't reach out again."
 8. Sign-off: Justin Musick, Founder, Stone Dragon Media, and his phone number. Emails also carry the mailing address from `sender.md`, because U.S. law (CAN-SPAM) requires a valid postal address in commercial email. A P.O. box or registered mailbox is fine.
 
-Keep the body (everything above the sign-off) to 75–125 words for emails and forms and 60–100 for Facebook, whose inbox preview shows only the first line or two. Owners read these on a phone between customers, and a long message reads like a form letter. Give the phone number once, in the sign-off. For an email, write a plain subject line of two to six words that names the business or the topic, like "Maple Street Bakery's website." Never write a fake "Re:" or a misleading subject, which CAN-SPAM also prohibits.
+Keep the body (everything above the sign-off) to 75–125 words for emails and forms and 60–100 for Facebook, whose inbox preview shows only the first line or two. Owners read these on a phone between customers, and a long message reads like a form letter. For an email, write a plain subject line of two to six words that names the business or the topic, like "Maple Street Bakery's website." Never write a fake "Re:" or a misleading subject, which CAN-SPAM also prohibits.
 
 **No links in a first message**: no URLs, no bare domains (email apps turn `stonedragonmedia.com` into a link), and no email address in the body or signature. A link from a stranger looks like phishing and gets filtered. The business can reply or call.
 
-Build the pitch only from what you saw yourself and what the business published. Never use a customer's review or a resident's post (a complaint, a "can anyone recommend…") in a first message or a follow-up, and never tell the business where you found it: quoting their customers back at them reads like surveillance.
+Never use a customer's review or a resident's post (a complaint, a "can anyone recommend…") in a first message or a follow-up, and never tell the business where you found it: quoting their customers back at them reads like surveillance.
 
-Don't invent a connection or experience: no "I've been a customer for years," "a friend recommended you," or "I drove past your shop" unless Justin told you so in this conversation. Don't promise results or quote prices; SDM's pricing depends on scope.
+Don't invent a connection or experience: no "I've been a customer for years," "a friend recommended you," or "I drove past your shop" unless Justin told you so in this conversation. Don't promise results.
 
 Then, in this order:
 1. Run the **humanize** skill on the draft in Rewrite mode, and tell it to keep every fact, the opt-out line, the signature, and the no-links rule.

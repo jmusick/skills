@@ -2,8 +2,6 @@
 
 Check a candidate in about five minutes: the website, the Google Business Profile (from a Google or Maps search for the name and town), and the Facebook Page. Record what you found and where.
 
-Rank candidates by how much the problem likely costs them in customers. A missing website loses a restaurant more than an old copyright year does.
-
 | Signal | How to check | Service to pitch |
 | --- | --- | --- |
 | No website, or only a Facebook Page | No site on Google, Maps, or Facebook | Design & Development: a website |
@@ -24,9 +22,4 @@ Rank candidates by how much the problem likely costs them in customers. A missin
 ## What isn't a signal
 
 - A simple site that works. Plain isn't broken, and "you could look more modern" is a weak pitch.
-- Anything you couldn't confirm, such as a guess at their traffic or sales.
 - Reviews about the business itself (food, service). That's not SDM's work, and mentioning it is rude.
-
-## Making the observation land
-
-Name the problem in the owner's terms: what a customer sees or can't do. "Someone searching on their phone for your hours gets an error page" works. "Your site lacks a responsive viewport meta tag" doesn't. One clear, checked observation beats three.

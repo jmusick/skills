@@ -39,8 +39,7 @@ Each group lists what it fixes, so you can match it to the problems in `signals.
 ## Products
 
 - **Firelands Current**: independent digital news site for Sandusky and the Firelands. Sells advertising. See "Firelands Current" in SKILL.md for when and how it may be mentioned.
-- **Tagstash**: a bookmarking web app. Not relevant to pitches.
-- **Chomp Chomp Panic!**: a game in development. Not relevant to pitches.
+- **Tagstash**: a bookmarking web app.
 
 ## Coverage area
 
