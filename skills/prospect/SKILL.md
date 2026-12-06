@@ -1,12 +1,12 @@
 ---
 name: prospect
-description: Finds one local business in Stone Dragon Media's coverage area, matches it to the SDM service that would help it most, writes Justin Musick's first outreach message, and sends it by email, contact form, or Facebook only after he approves it, keeping a record so no business is contacted twice. Also sends follow-ups and records replies. Use when the user types /prospect, asks to find a prospect, lead, or local business to pitch for Stone Dragon Media, asks to follow up on outreach, or says a business replied or said no. Don't use it unasked, since it sends messages.
-compatibility: Needs Claude in Chrome signed in to Gmail and Facebook, and calls the humanize skill.
+description: Finds one local business in Stone Dragon Media's coverage area, matches it to the SDM service that would help it most, writes Justin Musick's first outreach message, and once he approves it, fills it in by email, contact form, or Facebook for him to send, keeping a record so no business is contacted twice. Also prepares follow-ups and records replies. Use when the user types /prospect, asks to find a prospect, lead, or local business to pitch for Stone Dragon Media, asks to follow up on outreach, or says a business replied or said no. Don't use it unasked, since it works in his Gmail and Facebook.
+compatibility: Works in the agent's built-in browser (Claude Code's browser pane or Codex's Browser), falling back to Claude in Chrome, signed in to Gmail and Facebook. Calls the humanize skill.
 ---
 
 # Prospect
 
-Find one local business that Stone Dragon Media can actually help, show Justin why, and send a first message he'd be glad to have his name on. Quality beats volume. A badly aimed pitch from a local agency gets remembered around town, so one well-researched message is worth more than ten generic ones.
+Find one local business that Stone Dragon Media can actually help, show Justin why, and write a first message he'd be glad to have his name on. Quality beats volume. A badly aimed pitch from a local agency gets remembered around town, so one well-researched message is worth more than ten generic ones.
 
 ## Modes
 
@@ -41,13 +41,17 @@ first_contact: 2026-11-10
 The evidence from step 3, with the URL or place each fact came from.
 
 ## Message
-The exact text that was sent, with the subject line if it was an email.
+The exact approved text, with the subject line if it's an email.
 
 ## History
-- 2026-11-10: sent by email from stonedragonmedia@gmail.com
+- 2026-11-10: Justin sent it by email from stonedragonmedia@gmail.com; confirmed in Sent
 ```
 
-A business you checked in step 3 and passed on gets a short file with `status: passed` and one line on why, so later runs don't check it again. Businesses left out in step 1 (chains, competitors, closed) get no file, since ruling them out again takes seconds.
+A business you checked in step 3 and passed on gets a short file with `status: passed` and why (step 4 says what a phone-only one adds), so later runs don't check it again. Businesses left out in step 1 (chains, competitors, closed) get no file, since ruling them out again takes seconds.
+
+## The browser
+
+"The browser" means the agent's built-in one (Claude Code's browser pane, Codex's Browser), where Justin is signed in to Gmail and Facebook. Fall back to his own Chrome through Claude in Chrome only when the built-in one can't be reached, he can't sign in there, or a site refuses it. Read that browser's skill first if your agent has one. The built-in browser keeps its own sign-ins, apart from Chrome's, so a site may ask him to sign in there once.
 
 ## 1. Find candidates
 
@@ -55,9 +59,9 @@ A named business is the only candidate; go to step 2. Otherwise, when the user g
 
 Gather five to eight candidates with web search, Google Maps, and Facebook: local, independently owned businesses that sell to the public or to other local businesses. Note what each listing already shows (no website, a dead or for-sale domain, a published email, the last Facebook post); that's enough to rank them in step 3 without opening every site.
 
-**Facebook** turns up the strongest candidates: businesses whose only presence online is a Page. In Justin's signed-in Chrome, search Pages for the town and a category (`facebook.com/search/pages/?q=<category> <town>`) and look through the town's public community and buy-local groups for businesses people name. Then:
+**Facebook** turns up the strongest candidates: businesses whose only presence online is a Page. In the browser, search Pages for the town and a category (`facebook.com/search/pages/?q=<category> <town>`) and look through the town's public community and buy-local groups for businesses people name. Then:
 - Search a few times, at a normal person's pace, and collect only names and Pages. Meta's terms restrict automated collection, and this is Justin's personal account.
-- Don't like, follow, join, comment, or react, here or when sending, since those are public actions he didn't approve. The only messages you send are ones he approved, as in step 6.
+- Don't like, follow, join, comment, or react, here or in step 7, since those are public actions he didn't approve.
 - Stay off Nextdoor entirely: its terms prohibit commercial prospecting, and a pitch built from neighbors' posts reads like surveillance.
 
 Leave out, without researching further:
@@ -77,7 +81,7 @@ Each match lists the fields it matched on; a `similar name` match alone is a lea
 
 Rank the candidates by the costliest problem their listings hint at, then check them one at a time, strongest first, against `references/signals.md`. Stop at the first with a confirmed problem SDM fixes and a channel you can use (step 4); checking all eight costs an hour for the same answer. Between two that hold up, prefer the visibly engaged owner (replies to reviews, recent posts, updated hours), who reads messages.
 
-Read pages as text (a fetch or the browser's page-text tool) rather than screenshots, which are slower and costlier. Use Justin's signed-in Chrome for Facebook, which walls off signed-out browsers (search Pages for the name before writing "no Facebook Page"), and for the phone-width check. Click every link on the Google profile: a Website button leading to a dead or unrelated page is easy to miss. The message names one of these problems to the owner, and getting it wrong costs the whole pitch, so every problem has to be one you saw yourself on this run, never a guess at their traffic or sales.
+Read pages as text (a fetch or the browser's page-text tool) rather than screenshots, which are slower and costlier. Use the browser for Facebook, which walls off signed-out visitors (search Pages for the name before writing "no Facebook Page"), and for the phone-width check. Click every link on the Google profile: a Website button leading to a dead or unrelated page is easy to miss. The message names one of these problems to the owner, and getting it wrong costs the whole pitch, so every problem has to be one you saw yourself on this run, never a guess at their traffic or sales.
 
 If none of them has a real problem, say so, write `passed` records for the ones you checked, and offer another town or industry. Don't stretch a weak case.
 
@@ -93,7 +97,9 @@ Search firelandscurrent.com for the business's name first. If the paper is cover
 3. Facebook Message to its Page.
 4. Another channel the business publishes for inquiries, such as an Instagram DM or a LinkedIn company page.
 
-Use only addresses the business published, and note in the record where and when you saw the one you use, so the source is on file if anyone asks. Don't guess `info@` addresses or use email finders and data brokers: guesses bounce or reach the wrong person, and scraped lists are what make outreach spam. Never use Yelp messaging or "Request a Quote," Google review replies or Business chat, public posts or comments, or a text to the business's phone. Those platforms ban solicitation, and a public pitch reads badly to the business's customers. If the only channel is the phone, write the record, give Justin the number and a two-line talking point, and stop.
+Use only addresses the business published, and note in the record where and when you saw the one you use, so the source is on file if anyone asks. Don't guess `info@` addresses or use email finders and data brokers: guesses bounce or reach the wrong person, and scraped lists are what make outreach spam. Never use Yelp messaging or "Request a Quote," Google review replies or Business chat, public posts or comments, or a text to the business's phone. Those platforms ban solicitation, and a public pitch reads badly to the business's customers.
+
+If the only channel is the phone, write a `passed` record that gives the number, the problem, and a two-line talking point in case Justin wants to call, then go back to step 3 for the next candidate.
 
 ## 5. Write the message
 
@@ -133,15 +139,13 @@ Show Justin, in this order:
 - for a form, every field and the value that will go in it
 - the final message, exactly as it will be sent, with its body word count from the check
 
-Then ask: send it, edit it, or pass on this business. Send nothing until he says yes to this message. His name is on it, and a sent message can't be taken back. An edit means updating the record, rerunning the check, and asking again.
+Then ask: fill it in, edit it, or pass on this business. Open no compose window, form, or chat until he says yes to this message; his name is on it, and one stray keypress can send it. An edit means updating the record, rerunning the check, and asking again.
 
-## 7. Send it and record it
+## 7. Fill it in for Justin to send
 
-Use Justin's real browser, where he's signed in (Claude in Chrome, or the browser your agent has that uses his sign-ins), read that browser's skill first if your agent has one, and follow the channel's section of `references/channels.md`. Above all: email goes from stonedragonmedia@gmail.com, not whichever Google account Gmail opens first, so replies land in SDM's inbox; and if a form has a CAPTCHA, stop and let Justin complete and submit it himself.
+In the browser, follow the channel's section of `references/channels.md` to fill in the approved message exactly, then stop and tell Justin where it's waiting. Don't click Send or Submit: he sends every message himself, so nothing goes out under his name without his own last look.
 
-After sending, confirm it went: Gmail's "Message sent," the form's thank-you page, the message appearing in the Facebook thread. Then update the record: `status: sent`, `first_contact`, the final text, and a History line. If sending failed, say so, keep `status: drafted`, and record what happened.
-
-End by telling Justin what was sent, where, and when a follow-up would be due (seven days out).
+When he says it's sent, check that it went: the message in Gmail's Sent folder (or Scheduled, if he scheduled it) or the Facebook thread, or the form's thank-you page. Then update the record (`status: sent`, `first_contact`, the final text if he changed it, and a History line) and tell him the follow-up date, seven days out. If you can't find it, say so and keep `status: drafted`.
 
 ## Firelands Current
 
