@@ -52,6 +52,10 @@ LINE_RULES = [
     ("accent-border", "WARN",
      r"border-(left|inline-start)(-width)?\s*:\s*([2-9]|\d{2,})px|\bborder-l-([2-9]|\[\d)",
      "thick colored side border on a card or callout", "all"),
+    ("offset-shadow", "WARN",
+     r"box-shadow\s*:\s*(-?[1-9][\d.]*px\s+-?[\d.]+(px)?|-?0(px)?\s+-?[1-9][\d.]*px)\s+0(px)?(?=[\s;,]|$)"
+     r"|\bshadow-\[-?([1-9][\d.]*px_-?[\d.]+(px)?|0(px)?_-?[1-9][\d.]*px)_0(px)?[_\]]",
+     "hard zero-blur offset shadow; a neobrutalist costume unless the world chose it", "all"),
     ("violet-gradient", "WARN",
      r"\b(from|via|to)-(violet|indigo|purple|fuchsia)-\d{2,3}\b",
      "violet or indigo gradient", "all"),

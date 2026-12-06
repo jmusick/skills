@@ -39,7 +39,6 @@ Each item is a check on the built result, not an intention, and `scripts/lint_te
 - Icon-only buttons get `aria-label`. Decorative icons get `aria-hidden="true"`.
 - Headings are hierarchical, one `<h1>` per page, and never skip levels for styling.
 - Async updates (toasts, inline validation) are announced with `aria-live="polite"`.
-- Use semantic HTML before ARIA.
 - Touch targets are at least 44 by 44px, with at least 8px between neighbors.
 
 ## 4. Forms
@@ -54,19 +53,17 @@ Each item is a check on the built result, not an intention, and `scripts/lint_te
 
 ## 5. Typography
 
-- One or two typefaces, and a second only for a job the first can't do. Five sizes on a page is the ceiling, and two or three should do the visible work.
+- One or two typefaces, and a second only for a job the first can't do. A short type scale, with two or three sizes doing the visible work: one very large, one small, little in between.
 - Two faces are clearly different without competing, and each keeps one fixed job everywhere. Two near-identical faces, a face with no job of its own, or a face change inside a paragraph is a finding. `references/direction.md` ("Choosing and pairing type") has the method for a fix.
 - The text face is legible at body size (I, l, and 1 distinct), has every weight and style the page uses, and covers the content's languages with no glyphs falling back to another face. Flag a license you couldn't confirm as not verified.
 - Load every weight and style you use. Browsers fake missing bold and italic, and the result looks wrong.
 - Body text 16px or more. Weights below 400 only at 28px and up.
 - Line length 45 to 75 characters for body text.
-- Line height: about 1.1 for display, 1.2 to 1.3 for headings, 1.4 to 1.6 for body. Use unitless values. Anything that wraps to three or more lines needs at least 1.4.
-- Tracking: display type slightly tight (-0.01 to -0.03em), body at 0, and small uppercase labels slightly open (about 0.05em) if you use them at all.
+- Unitless line heights, at least 1.4 for anything that wraps to three or more lines.
 - `text-wrap: balance` on headings and short descriptions; `text-wrap: pretty` on paragraphs.
 - `font-variant-numeric: tabular-nums` on prices, counters, timers, and number columns so digits don't shift.
 - Real punctuation: `…` not `...`, curly quotes, non-breaking spaces between numbers and units (`10&nbsp;MB`).
 - Left-aligned by default. Center at most one moment on a page. Never justify interface text.
-- Heading sizes descend with level. A subordinate heading never outweighs its parent.
 
 ## 6. Layout and responsive
 
@@ -76,7 +73,6 @@ Each item is a check on the built result, not an intention, and `scripts/lint_te
 - Never `user-scalable=no` or `maximum-scale=1`.
 - Full-height sections use `min-height: 100dvh`, not `100vh`, which jumps on mobile Safari.
 - Full-bleed layouts respect `env(safe-area-inset-*)`.
-- Use CSS grid and flex for layout, not JavaScript measurement.
 - Nested rounded surfaces with an even inset: outer radius equals inner radius plus padding.
 
 ## 7. Images and media
@@ -100,7 +96,7 @@ Each item is a check on the built result, not an intention, and `scripts/lint_te
 - Every interactive element has hover (behind `@media (hover: hover)`), active, focus, and disabled states. Interactive states are more prominent than the resting state.
 - Loading, empty, and error states exist for every async view. Skeletons match the layout they replace.
 - Buttons say exactly what happens: "Save changes", not "Submit". An action keeps its name through the flow: the "Publish" button produces a "Published" toast.
-- Errors name the problem and the fix, in the interface's voice. They don't apologize and they're never vague.
+- Errors name the problem and the fix, in the interface's voice.
 - Name things by what users understand, not how the system is built.
 - Destructive actions get a confirmation or an undo window.
 
@@ -116,7 +112,7 @@ The parts you didn't draw still carry the design. These are the cheapest signal 
 
 ## 11. Performance
 
-- Animate `transform` and `opacity`. Never `transition: all`; list the properties.
+- Motion performance (`transition: all`, animated layout properties) is in `references/motion.md`.
 - Virtualize lists longer than about 50 items.
 - Preload critical fonts with `font-display: swap`; preconnect to font and asset hosts.
 - No layout reads (`getBoundingClientRect`, `offsetHeight`) during render.

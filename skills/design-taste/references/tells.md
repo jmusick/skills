@@ -12,7 +12,6 @@ A tell is a device that makes a page read as generated. Most began as good ideas
 4. Structural tells
 5. Copy tells
 6. Motion tells
-7. What to do with the space
 
 ## 1. First wave (2023 to 2024)
 
@@ -24,7 +23,7 @@ A tell is a device that makes a page read as generated. Most began as good ideas
 | Soft grey shadow (`rgba(0,0,0,.1)`) under every card | One elevation applied to everything means elevation says nothing | A tone step between surfaces; shadows only on what truly floats (menus, dialogs) | The shadow marks real elevation |
 | Three identical feature cards, each with an icon in a rounded square | The stock container for "features" regardless of content | A section composed for this content: a list, a comparison, a demonstration, a picture with text | The content is truly a set of equal peers, and the cards aren't the page's whole structure |
 | Emoji as icons or bullets | Cheapest available icon system | One icon library, one stroke weight, or words | The brand voice is truly playful and the user asked |
-| The same typeface on every generated page | Training-data default | A face chosen for this subject | The brand uses it |
+| The same typeface on every generated page, or a system face (Impact, Arial Black, the platform sans) as the display voice | Training-data default, or the closest installed font standing in for a choice | A face chosen for this subject and served with the page | The brand uses it |
 
 ## 2. Second wave (2025)
 
@@ -36,7 +35,7 @@ A tell is a device that makes a page read as generated. Most began as good ideas
 | Bento grid of rounded tiles as the feature section | The 2025 replacement for three cards, now just as common | A composed section; tiles only when the content is truly tiled, with strict sizes | A gallery or dashboard of real items |
 | Near-black ground with one neon accent and glowing edges | "Developer tool" costume | A dark palette chosen from the use scene, no glow | The product really lives in a dark room |
 | Floating rounded pill navigation with blur | Copied from a few famous sites | A plain bar: wordmark, three to five links, one action | The brand's existing site already uses it |
-| Fake dashboard hero built from grey bars and donut charts | Pretends to show a product that isn't shown | A real interface fragment, cropped, or no image | Never |
+| Fake dashboard hero built from grey bars and donut charts; sparklines and progress rings as filler | Pretends to show a product or data that isn't shown | A real interface fragment, cropped, or no image | Never |
 | Decorative status dot ("Available for work", pulsing "live") | Motion and color with no state behind it | Remove it, or wire it to real state | The status is real and live |
 | Glass panels, backdrop blur | Texture standing in for structure | Opaque surfaces one tone step from the ground | One specific effect, such as a sheet over live content |
 
@@ -45,10 +44,9 @@ A tell is a device that makes a page read as generated. Most began as good ideas
 | Tell | Why it reads as generated | Do instead | Fine when |
 | --- | --- | --- | --- |
 | Warm cream ground (near `#F4F1EA`) with a terracotta, rust, or clay accent (near `#D97757`) | The default "warm and human" palette; the accent is also Claude's own interface color | Take warmth from the subject's real materials, a deep ink, a photograph, or a full warm field | The subject's own colors are exactly these |
-| High-contrast or soft serif display as the shortcut to "premium" | Signals taste without making a choice | A face chosen for this subject, of whatever class | The subject calls for it and you can say why |
-| Oversized italic serif headline | Same | As above | Same |
+| High-contrast or soft serif display, often oversized and italic, as the shortcut to "premium" | Signals taste without making a choice | A face chosen for this subject, of whatever class | The subject calls for it and you can say why |
 | Broadsheet cosplay: hairline rules everywhere, zero radius, dense columns, small tracked mono labels | The editorial look applied to subjects that aren't publications | Structure from space, scale, and tone | It's actually a publication |
-| Tinted near-black (`#0B0B0B`, `#111`) standing in for black by habit | A reflex, not a palette decision | Pick the darkest color on purpose, as part of the palette | It was chosen, and it's used consistently |
+| Neobrutalist costume: hard zero-blur offset shadows (`4px 4px 0`), thick black outlines, flat primaries | The loud alternative to the soft defaults, now as common as them | Depth from tone steps, or real shadows with blur where something floats | The brand truly lives in that world |
 | Bookish, family, or child subjects rendered as cream, serif, and lamplight | The subject's softest, most obvious rendition | The subject's saturated materials: book cloth, thread, toys, paint | The brief asks for exactly that warmth |
 
 ## 4. Structural tells
@@ -77,7 +75,6 @@ A tell is a device that makes a page read as generated. Most began as good ideas
 | Performative labels: "Field notes", "On our desks", "Quietly trusted by" | Plain section names. |
 | Generic names (Acme, John Doe, Nexus) and round invented numbers (99.9%, 10x, 50,000+ teams) | Real names and numbers from the brief, or visible placeholders. |
 | Agency micro-meta: local time, coordinates, weather, version stamps | Remove. |
-| Title Case or ALL CAPS on everything | Match the project's convention; sentence case is the safe default. |
 
 ## 6. Motion tells
 
@@ -86,19 +83,6 @@ A tell is a device that makes a page read as generated. Most began as good ideas
 | Fade-and-rise on every section | One orchestrated moment; content visible by default. |
 | Hover lift and shadow on every card | Hover feedback only on things that are actually clickable, and quiet. |
 | Perpetual loops: shimmer, pulse, float, typewriter | Motion that answers an action or shows a change of state. |
-| Animating keyboard-driven actions | Instant. |
-| Elements growing from `scale(0)` | Start near `0.95` with opacity. |
-| `ease-in` on menus and popovers | Strong ease-out. |
 | Custom cursors, parallax on everything | Remove unless it is the page's one idea. |
 
-## 7. What to do with the space
-
-Removing a tell leaves a gap. In taste-skill's blind comparisons, a page that lost its labels, rules, and cards and gained nothing in their place lost to a busier page that kept its tells. Fill the gap with, in order of preference:
-
-1. **Scale.** Make the main thing larger. Strong pages use two or three sizes that do the visible work: one very large, one small, little in between.
-2. **The full content.** Every section the brief asks for, complete: the whole menu with prices, each room with its details, an answer for each real question.
-3. **A real picture of the subject's world.** The project's own photographs or interface first; then honest found pictures (open archives, museum collections, maps) credited on the page and never presented as the client's own; then drawings made for this subject in its colors.
-4. **A field of flat color.** A section may change the whole ground color.
-5. **Deliberate empty space,** at most once per page.
-
-Never a placeholder icon, an abstract blob, or another ornament.
+Motion that breaks a rule rather than reading as generated (`scale(0)`, `ease-in`, animating keyboard actions) is in `references/motion.md`. To fill the space a removed tell leaves, see hard rule 4 in `SKILL.md`.
