@@ -18,7 +18,7 @@ If the user asks for several businesses, run the loop once per business, each wi
 
 ## The outreach folder
 
-Records live in `C:\Users\JD\projects\stone-dragon-media\Outreach\` unless the user names another folder. Run the scripts as `python <this skill's directory>/scripts/<script>`.
+Records live in `C:\Users\JD\projects\stone-dragon-media\Outreach\` unless the user names another folder. Run the scripts as `python <this skill's directory>/scripts/<script>`. Without Python, do their checks by hand: search the records for the business's name, website, phone, Facebook, and email (`match`), count records per town (`towns`), list `sent` records first contacted at least seven days ago (`due`), and check the message against step 5's length, link, sign-off, and subject rules (`check_message.py`).
 
 - `sender.md`: Justin's details for signatures and forms: name, title, phone, the email address to send from (always stonedragonmedia@gmail.com), a mailing address for emails (see step 5), and which Facebook identity to message from. On a first run, or when a field the message needs is missing, ask for it once and save it. Don't guess any of it.
 - One file per business, `<town>-<business-slug>.md`:
