@@ -97,7 +97,7 @@ def main():
     else:
         npx = shutil.which("npx")
         if not npx:
-            print("npx not found: install Node, or take the snapshot by hand as SKILL.md describes.")
+            print("npx not found: install Node, or take the snapshot by hand as references/by-hand.md describes.")
             return 2
         snap = {"taken": dt.datetime.now().isoformat(timespec="seconds"), "date": date.isoformat()}
         try:
