@@ -1,9 +1,9 @@
 ---
 name: issue
-description: Picks an open GitHub issue (or the ones the user names), works it, reviews it, pauses for the user to test it, and commits it as a Conventional Commit that closes the issue when it's released. Works on the default branch by default, on its own branch with a PR when asked, or on several issues at once with subagents. Use when the user types /issue, gives an issue number, or asks to work, fix, or pick up an issue, a batch of issues, or the next one in the backlog. Don't use it unasked.
+description: Clears out open Dependabot and other bot PRs (merging, fixing, or closing them) and branches whose PR is done, then picks an open GitHub issue (or the ones the user names), works it, reviews it, pauses for the user to test it, and commits it as a Conventional Commit that closes the issue when it's released. Works on the default branch by default, on its own branch with a PR when asked, or on several issues at once with subagents. Use when the user types /issue, gives an issue number, or asks to work, fix, or pick up an issue, a batch of issues, or the next one in the backlog, or to clear out Dependabot PRs and stale branches. Don't use it unasked.
 compatibility: Needs git and an authenticated GitHub CLI (gh). The issue picker uses Python 3 when it's installed, and batch mode needs subagents.
 ---
-Take an issue from open to committed. Shipping is the release skill's job: the commit's `Closes #N` closes the issue when release pushes it, so on the default branch don't push, tag, or release. Stop only where this file says to. Each stop protects something hard to undo: a commit the user never tried, or someone else's work.
+Take an issue from open to committed. Shipping is the release skill's job: the commit's `Closes #N` closes the issue when release pushes it, so on the default branch don't push, tag, or release (the cleanup below merges bot PRs on GitHub instead). Stop only where this file says to. Each stop protects something hard to undo: a commit the user never tried, or someone else's work.
 
 Arguments:
 - `/issue 42` works issue 42, or resumes it if an earlier run left your PR open. A bare `/issue` picks one.
@@ -23,6 +23,8 @@ Keep a list of everything the run creates (claim, worktree, branch, PR, commit, 
 ## 2. Pick the issue
 
 Run `python <this skill's folder>/scripts/candidates.py` from the repo, adding the numbers if the user named issues. It applies the skip rules below to every open issue, including the hidden marker and the dependency lines that are easy to miss when reading, then lists what's left in priority order and your own PRs to resume. Without Python, apply the rules by hand to `gh issue list --json number,title,labels,assignees,createdAt` and each candidate's comments.
+
+**Clean up first.** The script also lists open bot PRs (Dependabot, Renovate) and branches whose PR is merged or closed. When it lists any and the user didn't name issues, read `references/cleanup.md` and clean those up before picking an issue: a waiting bump conflicts more with every commit, and a failing one becomes this run's work. When the user named issues, work those and offer the cleanup under **Follow-up**. Without Python, compare `gh pr list --json number,title,author,statusCheckRollup` and `gh pr list --state all --json number,state,headRefName,headRefOid` with `git ls-remote --heads origin` and `git branch -v`.
 
 If the user named one, use it, but stop and offer the top candidate if it's closed, assigned to someone else, or has someone else's open PR. If it has your own open PR from an earlier run, resume it (see **Failure path**).
 
@@ -86,7 +88,7 @@ Commit only this run's files with the commit skill, with `Closes #N` in the foot
 
 ## Unattended (`--no-test`)
 
-Nobody is there to answer, so never stop to ask. Pick issues that need no decision from the user. If the checkout fails step 1's checks, use `--branch` (read `references/branch-mode.md`). Skip the model-fit stop and the step 6 pause; review is the last gate. Any other stop takes the failure path, with the question in its comment. The user can run `/loop /issue --no-test` to work a backlog.
+Nobody is there to answer, so never stop to ask. Pick issues that need no decision from the user. If the checkout fails step 1's checks, use `--branch` (read `references/branch-mode.md`). Skip the model-fit stop and the step 6 pause; review is the last gate. Do the cleanup without asking. Any other stop takes the failure path, with the question in its comment. The user can run `/loop /issue --no-test` to work a backlog.
 
 ## Failure path
 
@@ -115,4 +117,4 @@ Follow-up
 - Run /release to ship it, or say the word and I'll file the signup redirect as an issue
 ```
 
-Name the checks run after the last edit and what they returned, not just "checks passed". Leave out **Noticed** when it's empty. **Follow-up** is required ("None" if nothing is the user's to do). When the run stopped early, lead with where and why, and make each follow-up concrete. With `--branch`, give the PR, its CI result, and what was cleaned up. For a batch, give one line per issue.
+Name the checks run after the last edit and what they returned, not just "checks passed". Leave out **Noticed** when it's empty. **Follow-up** is required ("None" if nothing is the user's to do). When the run cleaned up, lead with that. When the run stopped early, lead with where and why, and make each follow-up concrete. With `--branch`, give the PR, its CI result, and what was cleaned up. For a batch, give one line per issue.

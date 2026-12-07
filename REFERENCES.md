@@ -208,6 +208,8 @@ issue had no upstream skill. These issue-to-PR skills were reviewed against it o
 | [affaan-m/ecc](https://github.com/affaan-m/ecc) | [skills/github-ops/SKILL.md](https://github.com/affaan-m/ecc/blob/d2ef2680594f/skills/github-ops/SKILL.md) | `d2ef2680594f` | MIT |  |  |
 | [openai/skills](https://github.com/openai/skills) | [skills/.curated/gh-address-comments/SKILL.md](https://github.com/openai/skills/blob/49f948faa925/skills/.curated/gh-address-comments/SKILL.md) | `49f948faa925` | none stated |  |  |
 
+On 2026-12-07, at Justin's request, it began clearing open bot PRs (merging green ones after one OK, fixing failing ones as the run's work) and deleting branches whose PR is merged or closed before it picks an issue, with `references/cleanup.md` and a cleanup section in `scripts/candidates.py`. No sources were read for it.
+
 Considered, not adopted: a gate where the user approves the requirements before any coding. The local-dev test pause already gives the user that check, closer to the commit.
 
 ## job-search

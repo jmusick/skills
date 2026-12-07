@@ -13,7 +13,7 @@ Agent skills I write and use with Claude Code, Codex, and other agents that supp
 | [improve-codebase](skills/improve-codebase/SKILL.md) | Audits a codebase for the improvements most worth making, weighted toward the files git history says change and break most while still checking old, rarely changed code for risk, checks every finding against the code, reports a short ranked list with a "looks bad but is fine" section, and files the findings you pick as GitHub issues ready for `issue`. Each run can leave a record of what it covered, so later runs start where it stopped. Never edits code. |
 | [improve-skills](skills/improve-skills/SKILL.md) | Audits agent skills for what makes them misfire, get ignored, or waste context, with a bundled checker for frontmatter, links, and invocation settings. Checks each finding against the files and the skill's git history, gives each skill a keep, improve, merge, or retire verdict, then makes the fixes you pick. |
 | [interview](skills/interview/SKILL.md) | Interviews you about a project or feature in rounds of questions, each with its recommended answer, until every decision is settled, then writes a spec someone who wasn't there could build from. A fresh reader checks the spec before you get it, and it offers to split the spec into GitHub issues for `issue`. Never builds anything. |
-| [issue](skills/issue/SKILL.md) | Picks an open GitHub issue, works it, reviews it, pauses for you to test it, and commits the change so the issue closes when it's released. It can also work on its own branch with a PR, on several issues in parallel, or unattended. Needs `commit`; uses `update-docs` and Claude Code's `/code-review` when present. |
+| [issue](skills/issue/SKILL.md) | Clears out open Dependabot and other bot PRs and branches whose PR is done, then picks an open GitHub issue, works it, reviews it, pauses for you to test it, and commits the change so the issue closes when it's released. It can also work on its own branch with a PR, on several issues in parallel, or unattended. Needs `commit`; uses `update-docs` and Claude Code's `/code-review` when present. |
 | [job-search](skills/job-search/SKILL.md) | Helps Justin apply to one job from a link he pastes (Indeed, LinkedIn, or an employer's posting). It reads the posting, flags knock-outs, prepares a resume, cover letter, and screening answers when they're needed, fills the application in the agent's built-in browser (or his Chrome) once he approves them, and stops at Submit for him. It logs every job and tracks where each application stands. Needs `humanize`, and Claude in Chrome when the built-in browser can't be used. |
 | [music-creation](skills/music-creation/SKILL.md) | Writes, revises, and critiques songs, lyrics, melodies, and arrangements, prepares ready-to-paste Suno packages, and can plan an EP or album. |
 | [newsroom](skills/newsroom/SKILL.md) | Writes, edits, and checks news stories and headlines in AP style, following your publication's house style when the project has one, with story-type playbooks and editor flags. |
@@ -99,13 +99,13 @@ Each skill runs with no options. These change what it does. Type them after the 
 
 | Option | What it does |
 | --- | --- |
-| `/issue 42` | Works issue 42, or resumes it if an earlier run left your PR open. With no number, it picks the most important open issue it can finish. |
+| `/issue 42` | Works issue 42, or resumes it if an earlier run left your PR open. With no number, it first merges, fixes, or closes open bot PRs and deletes branches whose PR is done (after one OK), then picks the most important open issue it can finish. |
 | `/issue 12 15 18` | Works those issues in parallel, one subagent per issue in its own worktree. |
 | `--batch [N]` | Picks a batch of up to N issues (default 4) and works them in parallel. |
 | `--branch` | Works in its own worktree on a new branch and opens a PR, leaving your checkout alone. You review and merge it. |
-| `--no-test` | Runs unattended: skips the local-dev test pause and every other stop to ask. Pairs with `/loop /issue --no-test` for a backlog. |
+| `--no-test` | Runs unattended: skips the local-dev test pause and every other stop to ask, the cleanup's OK included. Pairs with `/loop /issue --no-test` for a backlog. |
 
-**Files:** `scripts/candidates.py` applies the skip rules to the open issues and ranks the rest. Branch and batch mode live in `references/`, read only on those runs.
+**Files:** `scripts/candidates.py` lists the bot PRs and dead branches to clean up first, then applies the skip rules to the open issues and ranks the rest. `references/cleanup.md` says how to merge, fix, or close each bot PR and delete the branches, read only when there's something to clean up. Branch and batch mode live in `references/` too, read only on those runs.
 
 ### job-search
 
