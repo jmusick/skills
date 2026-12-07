@@ -21,6 +21,7 @@ A tell is a device that makes a page read as generated. Most began as good ideas
 | Gradient-filled headline text | Decoration standing in for hierarchy | Solid ink; emphasis from size and weight | Almost never |
 | Glowing or gradient "Get started" button | Draws attention with effect instead of placement | A flat button named for what it does | Never |
 | Soft grey shadow (`rgba(0,0,0,.1)`) under every card | One elevation applied to everything means elevation says nothing | A tone step between surfaces; shadows only on what truly floats (menus, dialogs) | The shadow marks real elevation |
+| One border radius on everything, from buttons to cards to dialogs | Hierarchy flattened: every object reads as the same kind of thing | A small radius scale tied to size and role, or none | The design system sets one radius on purpose |
 | Three identical feature cards, each with an icon in a rounded square | The stock container for "features" regardless of content | A section composed for this content: a list, a comparison, a demonstration, a picture with text | The content is truly a set of equal peers, and the cards aren't the page's whole structure |
 | Emoji as icons or bullets | Cheapest available icon system | One icon library, one stroke weight, or words | The brand voice is truly playful and the user asked |
 | The same typeface on every generated page, or a system face (Impact, Arial Black, the platform sans) as the display voice | Training-data default, or the closest installed font standing in for a choice | A face chosen for this subject and served with the page | The brand uses it |
@@ -34,6 +35,8 @@ A tell is a device that makes a page read as generated. Most began as good ideas
 | One word of a headline in italic serif, a color, or underlined | Emphasis by formula | One face, one color; the words carry the emphasis | The brand's wordmark does it |
 | Bento grid of rounded tiles as the feature section | The 2025 replacement for three cards, now just as common | A composed section; tiles only when the content is truly tiled, with strict sizes | A gallery or dashboard of real items |
 | Near-black ground with one neon accent and glowing edges | "Developer tool" costume | A dark palette chosen from the use scene, no glow | The product really lives in a dark room |
+| Monospace for labels and captions as a "technical" costume | Borrows the look of code for text that isn't code | The interface face; monospace only for code, data, and figures that must align | It's code, a terminal, or tabular data |
+| Colored left border thicker than 1px on cards, callouts, or alerts | The stock callout device | A tinted surface, an icon, or a heading that says what kind of note it is | A real blockquote, or a status style the design system defines |
 | Floating rounded pill navigation with blur | Copied from a few famous sites | A plain bar: wordmark, three to five links, one action | The brand's existing site already uses it |
 | Fake dashboard hero built from grey bars and donut charts; sparklines and progress rings as filler | Pretends to show a product or data that isn't shown | A real interface fragment, cropped, or no image | Never |
 | Decorative status dot ("Available for work", pulsing "live") | Motion and color with no state behind it | Remove it, or wire it to real state | The status is real and live |
