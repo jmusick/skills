@@ -111,6 +111,6 @@ Update the spec with their answers. That's the only round the check produces.
 
 Give the spec's path, the calls you made for them to check, and any open questions. Then, if the project is a GitHub repo and `gh` works, offer to split the spec into issues for `/issue` to work.
 
-Only on a yes: the issues link the spec, so first ask the user to commit and push it (`/issue` worktrees start from the remote, so they can't see a file that isn't there), then read `assets/issue-template.md` and file one issue per slice, in build order. Use the repo's existing labels; don't invent a scheme. Write each body to a temp file and run `gh issue create --title "..." --body-file <file>`, so quoting doesn't mangle it. End with each issue's URL and the next step: `/issue N`, or `/issue N M ...` to work several at once.
+Only on a yes: the issues link the spec, so first ask the user to commit and push it (the issue links must resolve on GitHub, and `/issue --branch` and batch worktrees start from the remote), then read `assets/issue-template.md` and file one issue per slice, in build order. Use the repo's existing labels; don't invent a scheme. Write each body to a temp file and run `gh issue create --title "..." --body-file <file>`, so quoting doesn't mangle it. End with each issue's URL and the next step: `/issue N`, or `/issue N M ...` to work several at once.
 
 Then stop.
