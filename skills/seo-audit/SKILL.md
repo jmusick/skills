@@ -28,7 +28,7 @@ Find what stops search engines from crawling, indexing, and understanding a site
    python <skill-dir>/scripts/seo_check.py https://example.com --crawl 15
    python <skill-dir>/scripts/seo_check.py dist/
    ```
-   Pass a built folder (dist/, build/, out/) when there's no server. Add `--links` to check internal links on a live site. The facts it prints for each page (title, canonical, JSON-LD types) are your evidence for what already exists.
+   Pass a built folder (dist/, build/, out/) when there's no server. Add `--links` to check internal links on a live site. The facts it prints for each page (title, canonical, JSON-LD types) are your evidence for what already exists. Without Python, fetch each page's headers and status (`curl -sIL`) and raw HTML (`curl -sL`), plus robots.txt and the sitemap, check the same things by reading them, and say the checker ran by hand.
 3. **Compare with the rendered page** when the checker says something is missing or the raw HTML is thin, using a browser tool if you have one: `document.title`, `document.querySelector('link[rel=canonical]')`, `document.querySelectorAll('script[type="application/ld+json"]')`. Google renders JavaScript, but link-preview bots and most AI crawlers don't.
 4. **Walk the checklist** for what a script can't judge: whether titles fit each page's intent, thin or duplicate pages, pages competing for the same query, and internal linking.
 5. **Map each finding to its source**: the file and line that produce it, usually a layout or template rather than one page. One root cause is one finding, with every affected URL listed.
@@ -82,4 +82,4 @@ Lead with a one-paragraph summary: overall state, the top three fixes, and what 
 
 Evidence is what you observed: the checker line, the tag, or the rendered value. Location is `path/to/file:line` in the project, or the URL when there's no source. Verify says how to confirm the fix (re-run the checker, Rich Results Test, Search Console's URL Inspection).
 
-After the tables, list the opportunities (worth doing, not defects) and the checks you couldn't run and why. If nothing needs fixing, say so plainly and stop. Inventing problems to fill a report is the failure this skill exists to prevent.
+After the table, list the opportunities (worth doing, not defects) and the checks you couldn't run and why. If nothing needs fixing, say so plainly and stop. Inventing problems to fill a report is the failure this skill exists to prevent.
