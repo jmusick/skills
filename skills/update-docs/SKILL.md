@@ -18,7 +18,7 @@ Read AGENTS.md and CLAUDE.md first. Their doc rules (like "keep the README table
 Sort each doc into one kind, because the kind decides what fixing it means:
 
 - **Living docs** describe the project as it is now and must be true now: README, AGENTS.md, CLAUDE.md, CONTRIBUTING, SECURITY, guides in `docs/`, nested READMEs, `.github/` templates, the privacy policy wherever it lives (an app route counts).
-- **Dated records** were true when written: ADRs, plans, specs, audits, postmortems, past changelog entries. Tells are a date in the name, a `Status:` line, or a folder like `adr/` or `plans/`. Leave them alone, because rewriting one to match today's code falsifies the record. A spec that `git log` shows being edited alongside its code is kept current, so treat it as living.
+- **Dated records** were true when written: ADRs, plans, specs, audits, postmortems, past changelog entries. Tells are a date in the name, a `Status:` line, or a folder like `adr/` or `plans/`. Leave them alone, because rewriting one to match today's code falsifies the record. A spec that `git log` shows being edited alongside its code is kept current, so treat it as living. Whether a finished record should still exist is tidy's call, so don't propose removing one here.
 - **Agent notes** are working files that pile up: `TODO.md`, `PLAN.md`, `NOTES.md`, scratch files, `memory-bank/`, notes under `.claude/`. Settings, commands, agents, and skills under `.claude/` are config, not docs.
 - **Out of scope:** files that are the product (SKILL.md bodies, prompt files, templates, test fixtures), LICENSE and third-party notices, generated docs (fix their source instead), and the CHANGELOG and version numbers, which release maintains.
 

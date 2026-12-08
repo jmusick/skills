@@ -22,6 +22,7 @@ Agent skills I write and use with Claude Code, Codex, and other agents that supp
 | [seo-audit](skills/seo-audit/SKILL.md) | Audits a site or web project for search problems (crawling, indexing, canonicals, titles, structured data, link previews, JavaScript rendering, AI-crawler access) with a bundled raw-HTML checker, traces each finding to the template that causes it, and fixes it on request. |
 | [sprite](skills/sprite/SKILL.md) | Makes pixel-art sprites for Chomp Chomp Panic!: generates each animation with Codex CLI's image tool from a structured prompt and a reference image, then snaps it onto the game's frame grid, palette, and outline and writes the strips the Unity importer expects. Needs [Codex CLI](https://github.com/openai/codex) installed and logged in. |
 | [title](skills/title/SKILL.md) | Renames the session to match what was actually done in it. |
+| [tidy](skills/tidy/SKILL.md) | Clears a repo of files nobody needs (scratch and temp files, logs, leftover AI-written reports, stray copies, finished audits, specs, and plans, committed build output) and proposes a clearer folder layout. Shows each proposal with its evidence, then removes or moves only what you approve: `git rm` or the Recycle Bin for removals, `git mv` with every reference fixed for moves. Leaves doc content to `update-docs` and code to `improve-codebase`. |
 | [update-docs](skills/update-docs/SKILL.md) | Checks docs like README.md and AGENTS.md against the code, fixes what's no longer true, and proposes cleanups for stale or duplicated docs. |
 
 ## Options and files
@@ -173,6 +174,14 @@ No options.
 
 **Files:** `SKILL.md` only.
 
+### tidy
+
+| Option | What it does |
+| --- | --- |
+| `/tidy <path>` | Tidies one folder instead of the whole repo, and reviews only that folder's layout. |
+
+**Files:** `scripts/inventory.py` lists the files that look like clutter with what refers to each, and `scripts/trash.py` sends approved untracked files to the Recycle Bin (or the macOS or Linux trash) instead of deleting them.
+
 ### update-docs
 
 | Option | What it does |
@@ -210,6 +219,6 @@ skills/
 
 Some skills are a single `SKILL.md`. Some carry helper scripts for checks that are easy to get wrong by reading, or reference files read only on the runs that need them. They need Python 3 (standard library only), and each skill does the check by hand without it. Each skill's files are listed under its name in [Options and files](#options-and-files).
 
-Each skill is one self-contained folder, so it can be copied anywhere on its own. The sources a skill was built from are credited in [REFERENCES.md](REFERENCES.md) rather than in the skill's folder. Some skills depend on another: `issue` commits through `commit`, `daily-news` writes its stories with `newsroom`, and `prospect` and `job-search` run their drafts through `humanize`, so install each pair together. `improve-codebase` and `interview` file issues for `issue` to work, and `improve-codebase` leaves docs drift to `update-docs`. `issue` also runs `update-docs` and Claude Code's built-in `/code-review` when they're installed, and checks by hand when they're not, and `design-taste` lets Anthropic's `frontend-design` set the direction for new pages when it's installed. None turns off model invocation, so your agent can pick any of them up from plain English as well as from `/<name>` (Claude Code) or `$<name>` (Codex).
+Each skill is one self-contained folder, so it can be copied anywhere on its own. The sources a skill was built from are credited in [REFERENCES.md](REFERENCES.md) rather than in the skill's folder. Some skills depend on another: `issue` commits through `commit`, `daily-news` writes its stories with `newsroom`, and `prospect` and `job-search` run their drafts through `humanize`, so install each pair together. `improve-codebase` and `interview` file issues for `issue` to work, and `improve-codebase` leaves docs drift to `update-docs`. `tidy` decides which files exist and where they live, and leaves what docs say to `update-docs` and code to `improve-codebase`. `issue` also runs `update-docs` and Claude Code's built-in `/code-review` when they're installed, and checks by hand when they're not, and `design-taste` lets Anthropic's `frontend-design` set the direction for new pages when it's installed. None turns off model invocation, so your agent can pick any of them up from plain English as well as from `/<name>` (Claude Code) or `$<name>` (Codex).
 
 `commit` and `release` are meant as a pair: commit each piece of work as you go, then run `release` when you want to ship what's built up. Each works on its own too, since `release` reads any Conventional Commits history.

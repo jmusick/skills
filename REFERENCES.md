@@ -518,6 +518,19 @@ title had no upstream skill. These session- and tab-renaming skills were reviewe
 
 Considered, not adopted: renaming a Claude Code CLI session by appending to its JSONL transcript (trifle-labs) or through a hook (goern). Both depend on internal formats, so the skill still suggests `/rename`.
 
+## tidy
+
+tidy was written on 2026-12-07 after a survey of community repo-cleanup skills, read through their skills.sh and article pages rather than cloned. The scope and the evidence rules came from the owner's interview: tidy decides only which files exist and where they live, removes tracked files with `git rm` and untracked ones to the Recycle Bin, and splits doc ownership with update-docs by kind. `scripts/inventory.py` and `scripts/trash.py` were written fresh. The repository-hygiene-sweep skill wasn't in agentops at its pin, so that row links the listing it was read from. The doc-consolidation skill came from an index page that names no repo, so it can't be pinned.
+
+| Source | Path | Pin | License | Track | Contributed |
+| --- | --- | --- | --- | --- | --- |
+| [NickCrew/claude-cortex](https://github.com/NickCrew/claude-cortex) | [skills/repo-cleanup/SKILL.md](https://github.com/NickCrew/claude-cortex/blob/dd2b0d798cf0/skills/repo-cleanup/SKILL.md) | `dd2b0d798cf0` | MIT |  | Proving a file is unused before removing it. |
+| [vamseeachanta/workspace-hub](https://github.com/vamseeachanta/workspace-hub) | [.agents/skills/_internal/meta/repo-cleanup/SKILL.md](https://github.com/vamseeachanta/workspace-hub/blob/1c2774af2e11/.agents/skills/_internal/meta/repo-cleanup/SKILL.md) | `1c2774af2e11` | none stated |  | Temp, log, and coverage clutter as its own kind; leaving restructuring of code to another skill. |
+| [boshu2/agentops](https://github.com/boshu2/agentops) | [repository-hygiene-sweep](https://www.skills.sh/boshu2/agentops/repository-hygiene-sweep) | not found | Apache-2.0 |  | Read-only first, and skip whatever can't be proven safe. |
+| sanctum doc-consolidation | [listing](https://implexa.ai/s/clawhub/nm-sanctum-doc-consolidation) | not found | |  | Treating untracked ALL-CAPS report markdown as its own kind, and saving what's worth keeping before removal. |
+| Russell Jones, "Building a codebase cleanup skill for Claude Code" | [dev.to article](https://dev.to/jonesrussell/building-a-codebase-cleanup-skill-for-claude-code-3pg) | article | |  | Stray copies (`_old`, `_v2`) as a kind; its orphan check missing references made in config and templates, which tidy covers. |
+| aiwg | [workspace-cleanup-pattern.md](https://app.unpkg.com/aiwg@2026.5.10/files/agentic/code/frameworks/sdlc-complete/docs/workspace-cleanup-pattern.md) | `aiwg@2026.5.10` | |  | Keeping deletions recoverable ("when in doubt, archive"), which tidy does with git history and the Recycle Bin instead of an in-repo archive. |
+
 ## update-docs
 
 update-docs draws on these docs-maintenance skills. Their pins were backfilled on 2026-11-11 from each repo's latest commit, after the skill was written, so they mark where to start watching rather than the exact version read. The section moved here from the skill's old `SOURCES.md` when the skill was cut to a single file. The 2026-11-15 rewrite restored the organization review, the agent-notes and privacy-policy checks, the contradiction check, and the report format, which the cut had dropped. The sources weren't re-read for it. On 2026-11-16 an audit against Anthropic's [The Complete Guide to Building Skills for Claude](https://resources.anthropic.com/hubfs/The-Complete-Guide-to-Building-Skill-for-Claude.pdf) moved link checking into `scripts/doc_links.py` (its advice: bundle a script for checks where "code is deterministic; language interpretation isn't") and the privacy-policy check into `references/privacy-policy.md`, with a new list of tracking and third-party signatures. Neither was taken from the sources below.
