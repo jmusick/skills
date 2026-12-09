@@ -5,17 +5,13 @@ Usage (from the repo root):
   python scripts/check_skills.py
 
 Errors (exit 1):
-  - each skills/<name>/ has SKILL.md, spelled exactly, and no README.md
+  - each skills/<name>/ holds exactly one file, SKILL.md, spelled exactly, of at most 100 lines
   - frontmatter: --- delimiters; name matches the folder, is kebab-case, and avoids the reserved
     words claude and anthropic; description present and at most 1,024 characters; compatibility
     at most 500; no < or > anywhere in the frontmatter
-  - every file in a skill's scripts/, references/ and assets/ is named in its SKILL.md, and every
-    such path SKILL.md names exists
-  - Python scripts compile and import only the standard library
   - README's skills table, its per-skill sections, and REFERENCES.md's sections name only skills
     on disk, and the skills table and the per-skill sections list every one
-Warnings: unknown frontmatter keys, no REFERENCES.md section, SKILL.md over 500 lines or
-5,000 words (the guide's limits).
+Warnings: unknown frontmatter keys, no REFERENCES.md section.
 Standard library only; Python 3.10+.
 """
 
@@ -26,7 +22,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KNOWN_KEYS = {"name", "description", "license", "compatibility", "metadata", "allowed-tools",
               "disable-model-invocation", "user-invocable", "argument-hint", "model"}
-BUNDLED = ("scripts", "references", "assets")
+MAX_LINES = 100
 errors, warnings = [], []
 
 
@@ -48,13 +44,6 @@ def frontmatter(path, text):
     return keys
 
 
-def imports(path):
-    with open(path, encoding="utf-8") as fh:
-        src = fh.read()
-    names = set(re.findall(r"^\s*import\s+([\w.]+)", src, re.M)) | set(re.findall(r"^\s*from\s+([\w.]+)\s+import", src, re.M))
-    return {n.split(".")[0] for n in names}
-
-
 def check_skill(name):
     folder = os.path.join(ROOT, "skills", name)
     rel = f"skills/{name}"
@@ -62,8 +51,8 @@ def check_skill(name):
     if "SKILL.md" not in files:
         errors.append(f"{rel}: no SKILL.md (the name is case-sensitive)")
         return
-    if any(f.lower() == "readme.md" for f in files):
-        errors.append(f"{rel}: a skill folder holds no README.md; put docs in SKILL.md or references/")
+    for extra in sorted(set(files) - {"SKILL.md"}):
+        errors.append(f"{rel}/{extra}: a skill is its SKILL.md alone; fold this into it or remove it")
     if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", name):
         errors.append(f"{rel}: folder name must be kebab-case")
     with open(os.path.join(folder, "SKILL.md"), encoding="utf-8") as fh:
@@ -83,36 +72,9 @@ def check_skill(name):
             errors.append(f"{rel}/SKILL.md: compatibility is over 500 characters")
         for key in sorted(set(fm) - KNOWN_KEYS):
             warnings.append(f"{rel}/SKILL.md: unknown frontmatter key '{key}'")
-    lines, words = text.count("\n") + 1, len(text.split())
-    if lines > 500 or words > 5000:
-        warnings.append(f"{rel}/SKILL.md: {lines} lines, {words} words; move detail to references/")
-
-    for sub in BUNDLED:
-        base = os.path.join(folder, sub)
-        for dirpath, _, names in os.walk(base):
-            for f in names:
-                path = os.path.relpath(os.path.join(dirpath, f), folder).replace(os.sep, "/")
-                if "__pycache__" in path:
-                    continue
-                if path not in text:
-                    errors.append(f"{rel}/{path}: SKILL.md never names it, so the agent won't know it's there")
-                if f.endswith(".py"):
-                    try:
-                        with open(os.path.join(dirpath, f), encoding="utf-8") as fh:
-                            compile(fh.read(), path, "exec")
-                    except (SyntaxError, ValueError) as e:
-                        errors.append(f"{rel}/{path}: doesn't compile: {e}")
-                    # A script may import another script bundled beside it; that's still the skill's own code.
-                    siblings = {g[:-3] for g in names if g.endswith(".py")}
-                    outside = sorted(imports(os.path.join(dirpath, f)) - set(sys.stdlib_module_names) - {"__future__"} - siblings)
-                    if outside:
-                        errors.append(f"{rel}/{path}: imports outside the standard library: {', '.join(outside)}")
-    for m in re.finditer(r"\b((?:scripts|references|assets)/[\w./-]*\w\.\w+)", text):
-        parts = m.group(1).split("/")
-        if len(parts) > 2 and not os.path.isdir(os.path.join(folder, *parts[:2])):
-            continue  # a path in the project the skill works on, like scripts/editorial/packet.mjs
-        if not os.path.exists(os.path.join(folder, *parts)):
-            errors.append(f"{rel}/SKILL.md: names {m.group(1)}, which doesn't exist")
+    lines = len(text.rstrip("\n").split("\n"))
+    if lines > MAX_LINES:
+        errors.append(f"{rel}/SKILL.md: {lines} lines; the limit is {MAX_LINES}")
 
 
 def check_index(skills):
@@ -131,7 +93,7 @@ def check_index(skills):
     for s in sorted(detail - skills):
         errors.append(f"README.md: section {s} has no skill in skills/")
     for s in sorted(skills - detail):
-        errors.append(f"README.md: no section for {s} under Options and files")
+        errors.append(f"README.md: no section for {s} under Options")
     with open(os.path.join(ROOT, "REFERENCES.md"), encoding="utf-8") as fh:
         sections = set(re.findall(r"^## ([\w-]+)\s*$", fh.read(), re.M))
     for s in sorted(sections - skills):

@@ -4,6 +4,8 @@ The sources each skill was built from, kept in one file so credits stay out of t
 
 In each table, **Pin** marks where the source stood when it was read, so a later check can diff from there. **Track** marks the sources worth checking for updates; the rest are credited only. **Contributed** names the rules that came from that one source; rules most sources share have no owner. Only newsroom, music-creation, and interview adapt text from sources, so their notices sit in their sections here instead of in NOTICE files.
 
+On 2026-12-09, at the owner's request, every skill was cut to a single `SKILL.md` of 100 lines or fewer, and every `scripts/`, `references/`, and `assets/` file was removed, its content folded into `SKILL.md` or dropped. No sources were re-read for the cut. Mentions of those files below are history. sprite's cleanup script moved to the game repo as `ArtSource/sprite_clean.py`, where the skill had always copied it.
+
 ## commit
 
 commit and release replaced the patch and minor skills on 2026-11-14. Those two shared one `SOURCES.md`, reviewed on 2026-11-11, and its rows moved here and to release's section when the old skills were removed. These two rows are about commit messages, so they sit with commit. Neither shaped the old skills' checks, so both are credited only. The rules the 2026-11-15 rewrite brought back from the old skills (no AI trailers, the why taken from the conversation) were the owner's own convention.
@@ -151,7 +153,7 @@ interview was written on 2026-11-16 from what these interview and spec skills ag
 | --- | --- | --- | --- | --- | --- |
 | [mattpocock/skills](https://github.com/mattpocock/skills) | [skills/productivity/grilling/SKILL.md](https://github.com/mattpocock/skills/blob/5863806dd4e1/skills/productivity/grilling/SKILL.md) | `5863806dd4e1` | MIT | yes | The design tree, rounds that ask the whole frontier, a recommendation on every question worded so "yes" accepts it, facts looked up by a background subagent while decisions wait for the user, and ending on confirmation. Its [docs/productivity/grill-me.md](https://github.com/mattpocock/skills/blob/5863806dd4e1/docs/productivity/grill-me.md): questions talk can't settle go to a prototype, "I don't know" is a real answer, and an oversized tree means splitting the scope. |
 | [mattpocock/skills](https://github.com/mattpocock/skills) | [skills/engineering/to-spec/SKILL.md](https://github.com/mattpocock/skills/blob/5863806dd4e1/skills/engineering/to-spec/SKILL.md) | `5863806dd4e1` | MIT | yes | No file paths or code in the spec unless a snippet records a decision, the project's own nouns, and a spec that says something the user never said is a defect (from its docs page). |
-| [obra/superpowers](https://github.com/obra/superpowers) | [skills/brainstorming/SKILL.md](https://github.com/obra/superpowers/blob/22f0b463e7a5/skills/brainstorming/SKILL.md) | `22f0b463e7a5` | MIT | yes | Asking why first with an open question because options steer, the opening restatement, anti-goals, reading whether the user wants the how, laying out two or three approaches, labeling the agent's calls, the hard gate on building, and the builder check with its three piles. Its [builder-check-prompt.md](https://github.com/obra/superpowers/blob/22f0b463e7a5/skills/brainstorming/builder-check-prompt.md) is adapted in `references/builder-check.md`; notice below. |
+| [obra/superpowers](https://github.com/obra/superpowers) | [skills/brainstorming/SKILL.md](https://github.com/obra/superpowers/blob/22f0b463e7a5/skills/brainstorming/SKILL.md) | `22f0b463e7a5` | MIT | yes | Asking why first with an open question because options steer, the opening restatement, anti-goals, reading whether the user wants the how, laying out two or three approaches, labeling the agent's calls, the hard gate on building, and the builder check with its three piles. Its [builder-check-prompt.md](https://github.com/obra/superpowers/blob/22f0b463e7a5/skills/brainstorming/builder-check-prompt.md) is adapted in step 6 of `SKILL.md`; notice below. |
 | [github/spec-kit](https://github.com/github/spec-kit) | [templates/commands/clarify.md](https://github.com/github/spec-kit/blob/edec7946375e/templates/commands/clarify.md) | `edec7946375e` | MIT | yes | The coverage list the agent checks itself against without reading it out, and asking only what materially changes the build. Its [spec template](https://github.com/github/spec-kit/blob/edec7946375e/templates/spec-template.md): prioritized scenarios that can each be built alone, Given/When/Then acceptance, and checkable goals. |
 | [Sorbh/interview-me](https://github.com/Sorbh/interview-me) | [skills/interview-me/SKILL.md](https://github.com/Sorbh/interview-me/blob/ad9e1a886396/skills/interview-me/SKILL.md) | `ad9e1a886396` | MIT |  | Reading a GitHub issue with its comments as the input, splitting the scope past about eight areas, and the decisions table. |
 | [enzed/skills](https://github.com/enzed/skills) | [interview/SKILL.md](https://github.com/enzed/skills/blob/dda28ad3fb5f/interview/SKILL.md) | `dda28ad3fb5f` | none stated |  | Thariq Shihipar's widely shared "interview me with AskUserQuestion, then write the spec" prompt, as a skill: exploring the code first, and non-obvious questions only. |
@@ -165,7 +167,7 @@ Considered, not adopted: numeric ambiguity scores and thresholds (oh-my-claudeco
 
 ### Notice
 
-`references/builder-check.md` adapts obra's builder-check prompt.
+The builder-check prompt in step 6 of `SKILL.md` adapts obra's.
 
 ```text
 MIT License
@@ -495,7 +497,7 @@ sprite adapts its prompt structure from a post, not a repo, so there is nothing 
 Other sources:
 
 - **The Sprite Wizard's "prompt bible"** on r/aigamedev (post URL not recorded). The prompt structure comes from it: a logical pixel grid with an exact nearest-neighbor enlargement, a ranked detail budget, and the AI-cliché blocklist with its "don't make it plain" guard.
-- **[Sprite Grid](https://thespritewizard.itch.io/sprite-grid)**, The Sprite Wizard's processor for generated art. `sprite_clean.py` plays the same role here.
+- **[Sprite Grid](https://thespritewizard.itch.io/sprite-grid)**, The Sprite Wizard's processor for generated art. The game repo's `ArtSource/sprite_clean.py` plays the same role here.
 
 ## title
 

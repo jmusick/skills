@@ -5,112 +5,73 @@ description: Interviews the user about a project or feature in rounds of questio
 
 # Interview
 
-Turn an idea into a spec by asking the user the questions only they can answer, then write down what they decided so someone who wasn't there could build it.
-
-The user owns every decision. Your job is to find the facts, show the choices, recommend one, and keep going until nothing that matters is left assumed. A long interview the user just nods through has decided nothing, so ask questions that make them think, not ones that fill a form.
+Turn an idea into a spec by asking the questions only the user can answer, then write down what they decided so someone who wasn't there could build it. The user owns every decision: find the facts, show the choices, recommend one, and keep going until nothing that matters is assumed. A long interview the user nods through has decided nothing, so ask questions that make them think.
 
 ## Rules
 
-1. **Facts are yours, decisions are theirs.** Never ask what the request, the repo, the files, or a quick search can answer: look it up and say what you found. Hand slow lookups to a background subagent; only the questions that depend on its answer wait. Never settle a decision they haven't handed you, even one with an obvious answer: recommend it and let them accept.
-2. **Nothing gets built.** Reading and exploring are fine. Product code, scaffolding, installing dependencies, and starting an implementation skill are not, until the spec is approved and the user asks for the build. Models tend to collapse the interview into an outline and start building; the spec is the deliverable.
-3. **Only what they said is theirs.** Anything you fill in (a default, a guess, a call they handed you) goes in the spec labeled as your call, with the reason. A default they never heard is one they couldn't reject.
+1. **Facts are yours, decisions are theirs.** Never ask what the request, repo, files, or a quick search can answer: look it up and say what you found. Hand slow lookups to a background subagent; only questions depending on it wait. Never settle a decision they haven't handed you, even an obvious one: recommend it and let them accept.
+2. **Nothing gets built.** Reading and exploring are fine; product code, scaffolding, installs, and implementation skills are not, until the spec is approved and the user asks. Models tend to collapse the interview into an outline and start building; the spec is the deliverable.
+3. **Only what they said is theirs.** Anything you fill in goes in the spec labeled as your call, with the reason. A default they never heard is one they couldn't reject.
 4. **Ask only what changes what gets built.** If every answer leads to the same build, don't ask.
 
 ## Input
 
-- `/interview <idea>`: free text. Start from it.
-- `/interview <path>`: a draft spec, notes, or a doc. Read it, then interview about its gaps and anything it leaves unsettled.
-- `/interview #12` (or an issue URL): run `gh issue view 12 --json title,body,comments` and treat the title, body, and comments as the request. Comments often refine it, and where they disagree, that's a question.
-- `one at a time` anywhere in the request, or said mid-interview: ask one question per message instead of rounds.
-- No argument: ask what to interview about, in one open line.
+`/interview <idea>` starts from the text. `/interview <path>` reads the draft or notes and interviews about its gaps. `/interview #12` (or an issue URL) reads `gh issue view 12 --json title,body,comments`; where comments disagree, that's a question. `one at a time`, anywhere or mid-interview, asks one question per message. No argument: ask what to interview about, in one open line.
 
 ## 1. Look before you ask
 
-In a repo, read the README, AGENTS.md or CLAUDE.md, any existing specs or design docs, and the code the request touches, until you can explain how those parts work today and what the change would touch. With no code (a new project, or not software), the how becomes part of the interview: platform, tools, materials, hosting, budget.
-
-Two checks before the first question:
-
-- **Is there anything to ask?** If the request already settles everything that matters, say so, list your assumptions, and offer to write the short spec straight away.
-- **Is it one project?** If it's really several independent ones, say so, agree on an order, and interview them one at a time.
+In a repo, read the README, AGENTS.md or CLAUDE.md, existing specs, and the code the request touches, until you can explain how it works today and what the change would touch. With no code, the how (platform, tools, materials, hosting, budget) becomes part of the interview. Then check: if the request already settles everything, say so, list your assumptions, and offer the short spec now. If it's really several independent projects, agree on an order and do them one at a time.
 
 ## 2. Open
 
-The first message restates the request in your own words (what, who it's for, and why, as far as they've said) in a few lines, plus anything you found that bears on it: a constraint, a conflict with existing code, a cheaper path. End with one line inviting corrections.
-
-Then, if they haven't said why they want it, ask that first, as one open question with no options. Options steer people toward your guesses, and their own words carry the intent you need for every later call. Say what the answer would change. If they have said why, go straight to the first round.
+Restate the request in your own words (what, for whom, why, as far as they've said) in a few lines, plus anything you found that bears on it: a constraint, a conflict with existing code, a cheaper path. Invite corrections in one line. If they haven't said why they want it, ask that first as one open question with no options, saying what the answer would change: options steer people toward your guesses, and their own words carry the intent you need later.
 
 ## 3. Rounds
 
-Picture the subject as a tree of decisions, each one opening the decisions that depend on it. The **frontier** is every open decision whose prerequisites are already settled. Each round asks the whole frontier, and nothing else: a question whose answer depends on another question still open in the same round waits for the next round. After each round, recompute the frontier from the answers.
+Picture a tree of decisions. The **frontier** is every open decision whose prerequisites are settled. Each round asks the whole frontier and nothing else; recompute it after each round. Each question gets a short title, the question specific to their project, two to four concrete options with their trade-offs when choices can be named, and your recommendation with one line of why, worded so "yes" accepts it.
 
-Each question gets:
-
-- a short title and the question itself, specific to their project and building on what they've said or what you found;
-- the options, when the choices can be named: two to four, each sketched concretely with what it trades off;
-- your recommended answer and one line of why. Word the question so "yes" accepts it.
-
-**How to ask.** If you have a question tool (Claude Code's AskUserQuestion), use it: up to four questions per call, two to four options each, your pick first with "(Recommended)" on its label. It adds a free-text choice itself. A round of more than four takes several calls in a row; since the questions in a round don't depend on each other, don't re-plan between those calls. Open questions with nothing to pick from go in plain text. Without the tool, write the round as a numbered list the user can answer by number ("1 yes, 2 B, 3 no because..."):
+With a question tool (Claude Code's AskUserQuestion), ask up to four per call, your pick first with "(Recommended)"; a bigger round takes several calls without re-planning between them. Open questions go in plain text. Without the tool, number them so the user can answer "1 yes, 2 B, 3 no because...":
 
 ```
-**Q1. <title>**: <question, with options A/B/C when they can be named>
+**Q1. <title>**: <question, with options A/B/C>
 Recommended: <answer>, because <reason>.
 ```
 
-**After each round**, play back what's now settled in a line per decision, and say plainly when an answer contradicts an earlier one or the code, and ask which wins. Then ask the next round.
+After each round, play back what's settled in a line per decision, and say plainly when an answer contradicts an earlier one or the code, asking which wins.
 
-**What to cover.** Use this to check your own coverage; never read it out as questions. Skip what doesn't apply.
+**Coverage** (check yourself against it; never read it out): why now and what success looks like; who uses it and the scenarios that matter, first-time and failure included; goals, non-goals, anti-goals (failure even if it works); what exists and what they've tried; the things it tracks and their states; edges (errors, empty states, limits, concurrent use, bad input); security and privacy when data, money, or access is involved; dependencies and what happens when they fail; constraints; how they'll know it works.
 
-- why now, and what success looks like to them
-- who uses it and the scenarios that matter, including the first-time and the failure ones
-- goals, non-goals, and anti-goals (what would make it a failure even if it works)
-- what exists today and what they've tried or seen elsewhere
-- the things it keeps track of, and the states they move through
-- edges: errors, empty states, limits, two people doing the same thing at once, bad input
-- security and privacy, when people's data, money, or access is involved
-- other systems it depends on, and what happens when they fail
-- constraints: time, budget, platform, existing code, people
-- how they'll know it works
+**The how.** Someone who asks about trade-offs wants the options with your pick; someone who talks only about outcomes is handing you the how, so make those calls and state each in a line. When the how has real choices, offer two or three approaches grounded in what the project already uses. How something should look or feel can't be settled by description: offer a text sketch or throwaway mockup to react to.
 
-**The how.** Read from how they talk whether they want to decide the how. Someone who asks about trade-offs wants the options with your pick. Someone who talks only about outcomes is handing you the how: make those calls and state each in a line. When the how has real choices, put two or three approaches to them as one question, grounded in what the project already uses, with your pick. When there's one sensible way, say so and why the others don't fit.
-
-**Questions talk can't settle.** How something should look or feel usually can't be answered by describing it. Instead of rephrasing, offer a quick text sketch or a throwaway mockup to react to, then record the answer in a line. Anything built for this is labeled throwaway.
-
-**Answers to handle:**
-
-- "I don't know": a real answer. Record it as an open question unless a prototype or lookup would settle it.
-- "You decide" or "just guess": make a concrete call.
-- "Wrap up", "that's enough", or similar: stop asking. Everything unsettled goes in Open questions.
-
-If the tree keeps growing (roughly eight or more major areas, or rounds that keep opening new areas instead of closing them), the scope is too big for one spec. Propose a split and agree on which part to finish first.
+**Answers:** "I don't know" is an answer; record it as open unless a lookup or prototype would settle it. "You decide" means make a concrete call. "Wrap up" means stop asking; everything unsettled goes in Open questions. If the tree keeps growing (about eight major areas, or rounds opening areas instead of closing them), propose splitting the scope.
 
 ## 4. Confirm
 
-The interview is done when the frontier is empty: every branch visited, nothing left silently assumed. Before writing, send a short summary: the decisions they made, the calls you made (with reasons), and what's still open. Ask whether that matches their understanding. Write only after they say it does.
+Done when the frontier is empty. Before writing, send a short summary of their decisions, your calls (with reasons), and what's open, and write only after they say it matches.
 
 ## 5. Write the spec
 
-Fill in `assets/spec-template.md`. Read it now. Drop any section that doesn't apply rather than writing "N/A".
+Put it in the project's spec folder if it has one (`docs/specs/`, `specs/`, `docs/design/`), else `docs/specs/YYYY-MM-DD-<topic>.md`, or where the user prefers; say where and leave it uncommitted. Use the project's own nouns, not PM boilerplate. Leave out file paths and code, which go stale, except a snippet that records a decision more exactly than prose (a schema, a state machine). Drop sections that don't apply rather than writing "N/A":
 
-- **Where.** Use the project's existing spec folder if it has one (`docs/specs/`, `specs/`, `docs/design/`). Otherwise `docs/specs/YYYY-MM-DD-<topic>.md` in a repo, or a sensible place outside one. Say where. The user's preference overrides both. Leave the file uncommitted.
-- **Their words.** Use the project's own nouns, not product-management boilerplate.
-- **No stale detail.** Leave out file paths and code, which go stale fast. The exception is a snippet that records a decision more exactly than prose can, like a schema or a state machine.
+- `# <Title>`, then `<YYYY-MM-DD> · Draft · Written from an interview with the user`.
+- **Problem and why:** from the point of view of the people who have it; why it matters now.
+- **Goals**, each checkable ("a member can vote from their phone in under a minute", not "easy voting"); **Non-goals** (what they turned down is often the most useful line); **Anti-goals**.
+- **Users and scenarios**, most important first, each a slice that could be built and shown alone: a sentence on what happens, then **Given** / **when** / **then** lines.
+- **Decisions:** a table of `# | Decision | Why | Decided by`, numbered D1, D2, with `user` or `agent` (your calls, which they should check first).
+- **Approaches considered** (only when the how had real choices), **Constraints**, **Edge cases and failures**, **Open questions** (what, who can settle it, what it blocks; "None" only if nothing is), **Left to the builder**.
 
 ## 6. Builder check
 
-Before handing it over, have a fresh subagent read the spec as the person who has to build it, with the prompt in `references/builder-check.md`. Tell the user a reviewer is reading it first and you may come back once with a few questions. Without a subagent tool, read it as that builder yourself.
+Tell the user a reviewer is reading it first. Give a fresh subagent only this, with nothing from the interview: "You are an experienced <the person who'd build this>. You've been handed the spec at <path> and asked to plan how to build it. You can read the project's files but can't talk to its authors. Report only the questions you'd need answered first, where a wrong guess would change what gets built, each with why it changes the plan, most important first. Skip what the spec leaves to the builder, what you could reasonably decide, and wording. Report contradictions between sections as questions. If nothing important is left, say so." Without a subagent, read it as that builder yourself.
 
-Sort what the reader asks:
-
-- **Answered already** by the interview or the project: put the answer in the spec.
-- **Minor**: a sensible builder could settle it without changing what gets built. Settle it and mark it as your call.
-- **Theirs**: only the user can answer, and the answer changes what gets built. Ask these as one final round, most important first.
-
-Update the spec with their answers. That's the only round the check produces.
+Sort its questions: answered already (put the answer in the spec), minor (settle it and mark it your call), or theirs (only the user can answer and it changes the build). Ask the last kind as one final round, then update the spec.
 
 ## 7. Hand over
 
-Give the spec's path, the calls you made for them to check, and any open questions. Then, if the project is a GitHub repo and `gh` works, offer to split the spec into issues for `/issue` to work.
+Give the spec's path, your calls for them to check, and any open questions. If it's a GitHub repo and `gh` works, offer to split it into issues for `/issue`. Only on a yes: ask them to commit and push the spec first (issue links must resolve on GitHub, and `/issue --branch` starts from the remote), then file one issue per slice that can be built, tested, and shipped alone, in build order, with the repo's existing labels. Title each with an imperative saying what it delivers ("Let members vote from the meeting page"). Body, written for an agent that has the spec but not the interview:
 
-Only on a yes: the issues link the spec, so first ask the user to commit and push it (the issue links must resolve on GitHub, and `/issue --branch` and batch worktrees start from the remote), then read `assets/issue-template.md` and file one issue per slice, in build order. Use the repo's existing labels; don't invent a scheme. Write each body to a temp file and run `gh issue create --title "..." --body-file <file>`, so quoting doesn't mangle it. End with each issue's URL and the next step: `/issue N`, or `/issue N M ...` to work several at once.
+- **What:** one to three sentences, then `Part of [<spec title>](<repo-relative path>), scenario "<title>".`
+- **Done when:** a checkbox per Given/When/Then this slice must satisfy, copied as written, and per decision it puts into effect, with its D number.
+- **Not in this issue:** what neighboring slices cover. Then `Depends on #N` when it depends on one.
 
-Then stop.
+Write each body to a temp file and run `gh issue create --title "..." --body-file <file>`. End with each URL and the next step (`/issue N`, or `/issue N M ...`), then stop.

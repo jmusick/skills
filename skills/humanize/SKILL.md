@@ -7,14 +7,12 @@ description: Rewrite or audit text so it stops reading as AI-generated, keeping 
 
 Remove the patterns that make prose read as machine-written, without changing what it says. The catalog below follows Wikipedia's field guide [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) (WikiProject AI Cleanup), as of November 2026.
 
-## Why AI text sounds the way it does
-
 A model predicts the most likely next word, so it regresses to the mean: the result fits the widest range of cases, then gets tuned toward the most broadly palatable prose. Specific, unusual facts are statistically rare, so they get smoothed into generic, positive ones: "inventor of the first train-coupling device" becomes "a revolutionary titan of industry". The subject gets less specific and more exaggerated at once. Nearly every tell is a form of that: emphasis instead of facts, structure applied by rule, and decoration on every item. The goal is writing a careful person would produce, not beating a detector.
 
 ## Modes
 
 - **Rewrite** (default): follow the process at the end.
-- **Detect**: the user says "audit", "scan", "flag only", or asks "is this AI?". Run the scan from Process step 2, then quote each pattern found with its fix in a few words, and don't rewrite. Never give a verdict on who wrote it: people distinguish AI text from human text at about chance, and detectors have real error rates. Named patterns are evidence the user can check; a guess is not.
+- **Detect**: the user says "audit", "scan", "flag only", or asks "is this AI?". Mark the tells as in Process step 2, then quote each pattern found with its fix in a few words, and don't rewrite. Never give a verdict on who wrote it: people distinguish AI text from human text at about chance, and detectors have real error rates. Named patterns are evidence the user can check; a guess is not.
 - **File**: the user names a file. Read the whole current file from disk first, even one written this session, since an earlier copy in context may be stale. Edit only the prose in place with targeted changes, leave code, commands, paths, frontmatter, and data alone, and say which sections you didn't cover.
 
 ## Hard rules
@@ -68,9 +66,7 @@ A model predicts the most likely next word, so it regresses to the mean: the res
 
 - Title Case Headings, bold sprinkled through prose, emoji on headings or bullets, a bold label and colon on every list item, headers over two-sentence sections, "X and Y" headers like "Awards and recognition". Use sentence case, and turn label lists into prose when the labels add nothing.
 - Markdown (`**bold**`, `#` headings, `---` dividers, code fences) where it won't render, like email, texts, social posts, or a wiki. Strip it or convert it to the target's markup.
-- Curly quotes and apostrophes mixed into text that otherwise uses straight ones. Match the surrounding text.
-- Decorative quotation marks around ordinary words. Remove them; keep scare quotes that mark irony.
-- Hashtag stacks. Keep two or three specific tags at most.
+- Curly quotes mixed into text that otherwise uses straight ones (match the surrounding text), decorative quotation marks around ordinary words (keep scare quotes that mark irony), and hashtag stacks (keep two or three specific tags at most).
 
 ## Chat leftovers and residue (remove outright)
 
@@ -97,7 +93,7 @@ Don't swap the tells for a new stock voice: no fake candor ("I'll be honest"), i
 ## Process
 
 1. Read the whole text. Note its genre, audience, and the voice traits worth keeping.
-2. Mark the tells, at the level of paragraph shape and document structure as well as sentences, and note any substance problems to flag. For more than a few paragraphs, first run `python <this skill's folder>/scripts/scan.py <file>` (or `-` with the text on stdin). It counts what reading misses, with line numbers: the literal vocabulary lists and their rate per 1,000 words, stock phrases, dashes, sentence-length spread, formatting, residue, and placeholders. Its counts are leads, not a verdict: it can't tell a literal sense or a quotation from a tell, and it can't see structure or meaning, so still read for everything above. Without Python, scan by eye.
+2. Mark the tells, at the level of paragraph shape and document structure as well as sentences, and note any substance problems to flag. On a long text, count the literal vocabulary hits, dashes, and sentence lengths rather than judging them by feel, since clusters and rates are what matter.
 3. Rewrite. Keep sentences and structure that already work, and prefer cutting to adding. When a sentence has several tells, rewrite the sentence instead of swapping words one at a time.
-4. Check the draft against the source: has a fact been added or dropped, or a distinctive phrase made generic? Then rescan (rerun the script if you used it) for the tells that most often survive (contrasts, closers, triads, -ing tails, dashes, bold labels, and any "serves as" you introduced) and fix what's left once.
+4. Check the draft against the source: has a fact been added or dropped, or a distinctive phrase made generic? Then rescan for the tells that most often survive (contrasts, closers, triads, -ing tails, dashes, bold labels, and any "serves as" you introduced) and fix what's left once.
 5. Return the final text once, then a short "What changed" list, one bullet per kind of change, and any flags. Name the concrete changes ("cut four -ing tails", "replaced 'serves as' with 'is'"), not "improved clarity and flow while preserving meaning", and don't list what you left alone. In file mode, report the changes instead of pasting the file back.
