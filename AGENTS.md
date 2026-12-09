@@ -2,7 +2,7 @@
 
 This repo holds agent skills in the [Agent Skills](https://agentskills.io) format. There is no build or package manager, and no evals. The files are the product.
 
-Run `python scripts/check_skills.py` before committing. It checks every skill against the format's rules and the ones below: frontmatter, file names, one `SKILL.md` of at most 100 lines and nothing else, and the README and REFERENCES.md indexes.
+Run `python scripts/check_skills.py` before committing. It checks every skill against the format's rules and the ones below: frontmatter, file names, one `SKILL.md` of at most 100 lines and nothing else, and the README index.
 
 CI (`.github/workflows/ci.yml`) runs that check and calls the shared [jmusick/ci](https://github.com/jmusick/ci) baseline (a secret scan, plus dependency review on pull requests), pinned by commit SHA; Dependabot (`.github/dependabot.yml`) keeps the GitHub Actions pins current. The **CI gate** job is the one check to require.
 
@@ -11,7 +11,7 @@ CI (`.github/workflows/ci.yml`) runs that check and calls the shared [jmusick/ci
 - `skills/<name>/SKILL.md`: one folder per skill, holding only its `SKILL.md`, at most 100 lines. The folder name must match the `name` in the frontmatter. No skill has scripts, references, assets, evals, or Codex settings.
 - `scripts/check_skills.py`: the repo's own check, run by CI. It isn't part of any skill.
 - `README.md`: the public index. Keep its skills table and its section for each skill under Options and files in sync when you add, rename, or remove a skill. Each section's options table lists every argument, flag, or mode the skill accepts.
-- `REFERENCES.md`: the outside sources each skill was built from, one section per skill, with pins to diff from. Credit sources here, not in the skill's folder, and update the section when a skill changes what it takes from them.
+- `NOTICE.md`: the MIT notices for skills that adapt text from other projects, which that license requires. Add one when a skill adapts licensed text; plain inspiration needs no credit.
 
 ## Writing a skill
 

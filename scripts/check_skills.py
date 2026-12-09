@@ -9,9 +9,8 @@ Errors (exit 1):
   - frontmatter: --- delimiters; name matches the folder, is kebab-case, and avoids the reserved
     words claude and anthropic; description present and at most 1,024 characters; compatibility
     at most 500; no < or > anywhere in the frontmatter
-  - README's skills table, its per-skill sections, and REFERENCES.md's sections name only skills
-    on disk, and the skills table and the per-skill sections list every one
-Warnings: unknown frontmatter keys, no REFERENCES.md section.
+  - README's skills table and its per-skill sections name only skills on disk, and list every one
+Warnings: unknown frontmatter keys.
 Standard library only; Python 3.10+.
 """
 
@@ -94,12 +93,6 @@ def check_index(skills):
         errors.append(f"README.md: section {s} has no skill in skills/")
     for s in sorted(skills - detail):
         errors.append(f"README.md: no section for {s} under Options")
-    with open(os.path.join(ROOT, "REFERENCES.md"), encoding="utf-8") as fh:
-        sections = set(re.findall(r"^## ([\w-]+)\s*$", fh.read(), re.M))
-    for s in sorted(sections - skills):
-        errors.append(f"REFERENCES.md: section {s} has no skill in skills/")
-    for s in sorted(skills - sections):
-        warnings.append(f"REFERENCES.md: no section for {s}")
 
 
 def main():
