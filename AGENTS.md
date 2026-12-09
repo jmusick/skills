@@ -10,7 +10,7 @@ CI (`.github/workflows/ci.yml`) runs that check and calls the shared [jmusick/ci
 
 - `skills/<name>/SKILL.md`: one folder per skill, holding only its `SKILL.md`, at most 100 lines. The folder name must match the `name` in the frontmatter. No skill has scripts, references, assets, evals, or Codex settings.
 - `scripts/check_skills.py`: the repo's own check, run by CI. It isn't part of any skill.
-- `README.md`: the public index. Keep its skills table and its section for each skill under Options and files in sync when you add, rename, or remove a skill. Each section's options table lists every argument, flag, or mode the skill accepts.
+- `README.md`: the public index. Keep its skills table and its section for each skill under Options in sync when you add, rename, or remove a skill. Each section's options table lists every argument, flag, or mode the skill accepts.
 - `NOTICE.md`: the MIT notices for skills that adapt text from other projects, which that license requires. Add one when a skill adapts licensed text; plain inspiration needs no credit.
 
 ## Writing a skill
