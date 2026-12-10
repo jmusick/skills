@@ -11,8 +11,8 @@ A model predicts the most likely next word, so it regresses to the mean: the res
 
 ## Modes
 
-- **Rewrite** (default): follow the process at the end.
-- **Detect**: the user says "audit", "scan", "flag only", or asks "is this AI?". Mark the tells as in Process step 2, then quote each pattern found with its fix in a few words, and don't rewrite. Never give a verdict on who wrote it: people distinguish AI text from human text at about chance, and detectors have real error rates. Named patterns are evidence the user can check; a guess is not.
+- **Rewrite** (default): rewrite until Done when, at the end, holds.
+- **Detect**: the user says "audit", "scan", "flag only", or asks "is this AI?". Find the tells as Done when describes, then quote each pattern found with its fix in a few words, and don't rewrite. Never give a verdict on who wrote it: people distinguish AI text from human text at about chance, and detectors have real error rates. Named patterns are evidence the user can check; a guess is not.
 - **File**: the user names a file. Read the whole current file from disk first, even one written this session, since an earlier copy in context may be stale. Edit only the prose in place with targeted changes, leave code, commands, paths, frontmatter, and data alone, and say which sections you didn't cover.
 
 ## Hard rules
@@ -90,10 +90,10 @@ If the user gives a writing sample, match its sentence length, word choice, punc
 
 Don't swap the tells for a new stock voice: no fake candor ("I'll be honest"), invented experience ("in my experience"), or manufactured stakes. Change style, not stance: add no warmth, agreement, or praise the writer didn't have, and keep their disagreements.
 
-## Process
+## Done when
 
-1. Read the whole text. Note its genre, audience, and the voice traits worth keeping.
-2. Mark the tells, at the level of paragraph shape and document structure as well as sentences, and note any substance problems to flag. On a long text, count the literal vocabulary hits, dashes, and sentence lengths rather than judging them by feel, since clusters and rates are what matter.
-3. Rewrite. Keep sentences and structure that already work, and prefer cutting to adding. When a sentence has several tells, rewrite the sentence instead of swapping words one at a time.
-4. Check the draft against the source: has a fact been added or dropped, or a distinctive phrase made generic? Then rescan for the tells that most often survive (contrasts, closers, triads, -ing tails, dashes, bold labels, and any "serves as" you introduced) and fix what's left once.
-5. Return the final text once, then a short "What changed" list, one bullet per kind of change, and any flags. Name the concrete changes ("cut four -ing tails", "replaced 'serves as' with 'is'"), not "improved clarity and flow while preserving meaning", and don't list what you left alone. In file mode, report the changes instead of pasting the file back.
+- No cluster of tells is left, in paragraph shape and document structure as well as sentences. On a long text, count the literal vocabulary hits, dashes, and sentence lengths rather than judging by feel, since clusters and rates are what matter. The tells that most often survive a rewrite: contrasts, closers, triads, -ing tails, dashes, bold labels, and any "serves as" you introduced.
+- Compared with the source, no fact was added or dropped and no distinctive phrase made generic; substance problems are flagged.
+- What already worked stays: cutting beats adding, and a sentence with several tells is rewritten whole, not word by word.
+
+Return the final text once, then a short "What changed" list, one bullet per kind of change, and any flags. Name the concrete changes ("cut four -ing tails", "replaced 'serves as' with 'is'"), not "improved clarity and flow while preserving meaning", and don't list what you left alone. In file mode, report the changes instead of pasting the file back.
