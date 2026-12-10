@@ -32,7 +32,7 @@ Read the top candidate whole: `gh issue view N --json title,body,labels,comments
 | Hard | New design, concurrency, security, migrations, unclear cause | opus / xhigh | gpt-6.1-sol / high |
 | Hardest | Hard, and the user asked, an earlier attempt failed, or a miss can't be undone after release | fable / medium | gpt-6-astra / medium |
 
-When unsure, go up a size, but not past Hard. Never `max` or `ultra` unless asked; use the nearest tier if a model isn't offered. Read this session's model and effort (desktop app: `mcp__ccd_session_mgmt__get_session` with `session_id: "self"`, via `ToolSearch` if deferred). Tiers: haiku < sonnet < opus < fable; luna < sol < astra; effort low < medium < high < xhigh. Count a step per tier and per effort level above the size's, minus one per effort level below. If the session is underpowered, or two or more steps over, stop and suggest the size's model ("#42 looks normal; Sonnet at medium can handle it. Switch in the model menu and say go, or say go to stay"), alongside any step 2 questions. One step over: note it in the report and go.
+When unsure, go up a size, but not past Hard. Never `max` or `ultra` unless asked; use the nearest tier if a model isn't offered. Read this session's model and effort (desktop app: `mcp__ccd_session_mgmt__get_session` with `session_id: "self"`, via `ToolSearch` if deferred); tiers run haiku < sonnet < opus < fable and luna < sol < astra. An underpowered session misses things, and an overpowered one burns the user's usage limit. So if the session is below the size's model or effort, or well above it (a Trivial fix on Opus at high), stop and suggest the size's model ("#42 looks normal; Sonnet at medium can handle it. Switch in the model menu and say go, or say go to stay"), alongside any step 2 questions. A near miss is a note in the report.
 
 ## 4. Do the work
 
@@ -40,7 +40,7 @@ Write concrete acceptance criteria; review, testing, and the commit check agains
 
 ## 5. Review
 
-Read the whole change (`git diff -- <this run's files>` plus new files): does it meet the criteria and nothing more? Then run `/code-review low` (Trivial, Small) or `/code-review medium`, always passing the level and this run's files as the target, since no target means the user's changes too. Without it, review correctness by hand. Fix correctness findings and rerun checks; cleanup findings go under Noticed. After two rounds, take the failure path. Run `/update-docs` limited to docs this change could have made wrong, skipping the changelog and the user's files, and read its edits like code; without it, check the README, AGENTS.md, and docs naming what changed.
+The change is done when it meets step 4's criteria and nothing more, with no correctness findings left. Check that once with `/code-review low` (Trivial, Small) or `/code-review medium`, always passing the level and this run's files (new ones included) as the target, since no target means the user's changes too; without it, review the diff yourself. Fix correctness findings and rerun checks; cleanup findings go under Noticed. After two rounds, take the failure path. Run `/update-docs` limited to docs this change could have made wrong, skipping the changelog and the user's files, and read its edits like code; without it, check the README, AGENTS.md, and docs naming what changed.
 
 ## 6. Test in local dev
 
