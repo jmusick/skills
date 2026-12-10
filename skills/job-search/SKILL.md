@@ -58,7 +58,7 @@ Put everything in `applications/<slug>/`. First find the questions that screen p
 
 **Cover letter**, only when the form has a spot or the posting asks: 250 to 350 words, one page. Open with the role and one specific reason for this employer from the posting or their site, in his words. Match the two or three top requirements to real resume evidence, numbers exact. Mention Stone Dragon Media, Firelands Current, Tagstash, or the Hidden Lodge in a sentence when the role values owning a product, client work, or web work. Close with one line asking to talk. Build it from the newest letter in `applications/` (copy its script, replace date, recipient, body; output `justin-musick-cover-letter-<company>.docx`), export and check the PDF. Address a named manager only if the posting or site names one, else "Dear <Company> Hiring Team".
 
-Run the letter and every new answer through **humanize** in one Rewrite pass, telling it to keep every fact, number, and name, then check it did. Set the record to `drafted`, list the files under `## Application`, and send one review: the resume (and what changed), the letter, every new answer, each screen-out answer, the salary and basis, and what later pages may ask. End by asking for the go-ahead.
+Run the letter and every new answer through **humanize** in one Rewrite pass, telling it to keep every fact, number, and name. Set the record to `drafted`, list the files under `## Application`, and send one review: the resume (and what changed), the letter, every new answer, each screen-out answer, the salary and basis, and what later pages may ask. End by asking for the go-ahead.
 
 ## 6. Fill the form
 
