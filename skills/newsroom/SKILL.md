@@ -9,9 +9,7 @@ Write and edit news the way a careful local editor would: accurate first, then c
 
 ## Before you write
 
-1. **Find the house style.** Look in the project for the publication's style guide or glossary (AGENTS.md, CLAUDE.md, a style or glossary file under `docs/`) and read it. Its rules override AP and the defaults here, and its glossary settles local names, spellings, and government titles. With no guide, use AP and these defaults.
-2. **Pick the story type** from the playbooks below.
-3. **List the facts you have:** who, what, when, where, why, how, and each quote with its speaker's full name and title. Ask only about gaps that block the lede. Mark the rest `[NEED: ...]`.
+The publication's style guide or glossary, if the project has one (AGENTS.md, CLAUDE.md, a style or glossary file under `docs/`), overrides AP and the defaults here, and its glossary settles local names, spellings, and government titles. With no guide, use AP and these defaults. Ask only about gaps that block the lede, and mark the rest `[NEED: ...]`.
 
 Modes: **Write** (default) drafts a story. **Edit** revises the user's draft and says what changed. **Check** ("flag only", "AP check", "review") lists problems with fixes and doesn't rewrite.
 
@@ -75,17 +73,16 @@ Readers who spot machine-written or lazy copy start doubting the facts around it
 
 Write the headline last, with three options unless asked for one. Use sentence case and the present tense for past events ("Council approves levy"), or "to" for the future ("Board to vote on ..."). Use figures and single quotation marks, with no period, question, or clickbait. A reader who sees only the headline and lede should come away correctly informed.
 
-## Editing pass
+## Done when
 
-Run this on every draft, yours or the user's, in this order, and recheck step 1 after any fix.
+A draft, yours or the user's, is done when it holds all of these after your last edit, since a late fix can break accuracy:
 
-1. **Accuracy:** every name, number, date, and quote matches the source material, and each gap has a `[NEED: ...]`.
-2. **Lede and nut graf:** the news is in the first sentence, and why it matters comes soon after.
-3. **Structure:** importance order, the cut test, and no repeated or unrelated paragraphs.
-4. **Sourcing and fairness:** claims are attributed, contested ones have a second source, and the right of reply was offered.
-5. **Voice and style:** neutral wording, no tells, and house and AP rules.
-
-Then make one slow mechanical pass for what slips past reading: work out the weekday of every date with a calendar (a mismatched "Tuesday, Oct. 14" is the most common error that reaches print), then months, times, percent, numerals, state and street abbreviations, loaded words, dash rate, lede and paragraph length, and headline form.
+- **Accuracy:** every name, number, date, and quote matches the source material, and each gap has a `[NEED: ...]`.
+- **Lede and nut graf:** the news is in the first sentence, and why it matters comes soon after.
+- **Structure:** importance order, the cut test, and no repeated or unrelated paragraphs.
+- **Sourcing and fairness:** claims are attributed, contested ones have a second source, and the right of reply was offered.
+- **Voice and style:** neutral wording, no tells, and house and AP rules.
+- **Mechanics,** which slip past reading: the weekday of every date worked out with a calendar (a mismatched "Tuesday, Oct. 14" is the most common error that reaches print), then months, times, percent, numerals, state and street abbreviations, loaded words, dash rate, lede and paragraph length, and headline form.
 
 ## Output
 
