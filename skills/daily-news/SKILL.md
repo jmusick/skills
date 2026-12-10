@@ -50,9 +50,9 @@ Images are optional. Look in the media library, then a press kit whose terms cov
 
 ## 5. Draft
 
-Write each story with the **newsroom** skill: give it the verified facts, source links and story type, and point it at `news-sources.md`'s editorial rules and the stories from step 1 as house style. Run Write mode, then Check mode on the result, and save its whole output to `drafts/<key>.md`. Add a summary under 160 characters, and make sure the body links the primary source inline and gives time, place, cost, registration and accessibility.
+Write each story with the **newsroom** skill: give it the verified facts, source links and story type, and point it at `news-sources.md`'s editorial rules and the stories from step 1 as house style. Run Write mode, whose Flags section is the check, and save its whole output to `drafts/<key>.md`. Add a summary under 160 characters, and make sure the body links the primary source inline and gives time, place, cost, registration and accessibility.
 
-Where newsroom would ask about a gap, look in the sources; if it isn't there, cut it when peripheral, otherwise leave the `[NEED: ...]`. A story is `ready` only with no `[NEED:` and Check flags `NONE` or each explained in its notes. Anything else is `needs-check`, and `LEGAL_RISK` always waits for the editor.
+Where newsroom would ask about a gap, look in the sources; if it isn't there, cut it when peripheral, otherwise leave the `[NEED: ...]`. A story is `ready` only with no `[NEED:` and its flags `NONE` or each explained in its notes. Anything else is `needs-check`, and `LEGAL_RISK` always waits for the editor.
 
 ## 6. Write the packet
 
@@ -63,7 +63,7 @@ Write every file as UTF-8; on Windows a default-encoding write turns curly quote
 **`review.md`**: decisions first, evidence after. Leave out any empty section. Dates in the editor's style (`Oct. 14`, `Wednesday`), every source linked:
 1. `# <Mon. D, YYYY> daily news budget`, then a line on what you compared against the snapshot and what you propose (N stories, N updates, N calendar additions), and that nothing is imported or published.
 2. `## First action`: the urgent update, the source that changes it, and the replacement copy.
-3. `## Best new stories`: a table of priority, headline (linked to its draft), why today, readiness and image; then per story what's verified from which source, what isn't, the trap to avoid; then newsroom's Check result.
+3. `## Best new stories`: a table of priority, headline (linked to its draft), why today, readiness and image; then per story what's verified from which source, what isn't, the trap to avoid; then newsroom's flags.
 4. `## Featured`, `## Calendar additions` (event, weekday-date-time, place, cost/registration/access), `## Image opportunities` (including unsent permission requests), `## Useful new sources`.
 5. `## Held leads and source checks`: each lead, what's verified, what's missing, who to contact. This is tomorrow's starting point.
 6. `## Sources swept`: where evidence is kept, then a table of source, time (Eastern), and result or "not reached" and why.
