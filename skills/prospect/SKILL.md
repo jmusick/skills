@@ -63,7 +63,7 @@ Body (above the sign-off) 75 to 125 words for email and forms, 60 to 100 for Fac
 
 **Firelands Current**, which SDM owns, may get one clause when the business sells locally: "We also run Firelands Current, the local news site, if you ever want to reach readers in the area." Never mention a story the paper ran or might run, never suggest ads affect coverage, and never use anything learned through the newsroom.
 
-Run **humanize** in Rewrite mode, telling it to keep every fact, the opt-out, the signature, and the no-links rule. Then write the record as `drafted` with the final text, and check it: body word count, no links or domains or emails, no phone in the body, sign-off present, subject rule, and every fact survived.
+Run **humanize** in Rewrite mode, telling it to keep every fact, the opt-out, the signature, and the no-links rule. Then write the record as `drafted` with the final text, and check it: body word count, no links or domains or emails, no phone in the body, sign-off present, and the subject rule.
 
 ## 6. Get approval
 
